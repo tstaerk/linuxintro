@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux Camera Support and Webcam Troubleshooting | LinuxIntro</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav><a href="home.html">Home</a><a href="webcam.html" aria-current="page">Webcam</a><a href="hwinfo.html">hwinfo</a><a href="block-devices.html">Block devices</a><a href="Babe.html">Shell guide</a><a href="strace.html">strace</a></nav></header>
+<main><h1 id="h.263fgeomcvjd">Webcam</h1>
+<h2 id="h.hp4enummqu9t_l">Linux camera support: Fix a webcam that won’t work</h2>
+<p>Webcam not working on Ubuntu, Linux Mint or another Linux distribution? Test video capture, check USB drivers and fix camera permissions in apps and browsers.</p>
+<p>Open the lens shutter, check the laptop’s camera key and close any video calls. Open Camera or Cheese and wave at the lens. If you see yourself move, close the preview and skip to the browser and app settings below.</p>
+<p>If the preview fails, start with lsusb to check USB detection. If Linux sees the camera, use v4l2-ctl to find its video device and test whether it delivers frames. The steps below the video explain each result.</p>
+<iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/isOfPf6UxYY" allowfullscreen></iframe>
+<h2 id="h.9w0hfke4eieb_l">Install the Linux webcam tools</h2>
+<p>Open Terminal from the applications menu. If you’re unsure which distribution you use, run cat /etc/os-release and read PRETTY_NAME. Choose one line below. The usbutils package supplies lsusb and v4l-utils supplies v4l2-ctl.</p>
+<p># Ubuntu, Linux Mint and Debian<br/>sudo apt install usbutils v4l-utils<br/># Fedora<br/>sudo dnf install usbutils v4l-utils<br/># Arch Linux and Manjaro<br/>sudo pacman -S usbutils v4l-utils<br/># openSUSE<br/>sudo zypper install usbutils v4l-utils</p>
+<h2 id="h.2oq5aoy0h9i_l">Does Linux detect the webcam?</h2>
+<p>lsusb<br/>lsusb -t</p>
+<p>For an external webcam, run lsusb before and after plugging it in. The new line identifies the device even if its name never mentions a camera. Save the vendor and product ID, such as 046d:08da for the Logitech QuickCam Messenger in our original openSUSE example.</p>
+<p>If nothing changes, try a direct USB port, a known working data cable and another computer. For a built-in camera, check whether it’s enabled in the laptop firmware settings.</p>
+<p>Some laptops use a MIPI sensor instead of USB. It won’t appear in lsusb. Check your distribution’s support for the exact laptop model, sensor and image processor. These cameras may need firmware and a camera stack such as libcamera. Try a compatible desktop Camera app before drawing conclusions from a direct video test.</p>
+<h2 id="h.2oqbcwgg5j0t_l">USB detects the camera but /dev/video* is missing</h2>
+<p>For a USB Video Class (UVC) webcam, look for Class=Video, Driver=uvcvideo in the lsusb tree. Linux normally loads this driver automatically. If you have the optional hwinfo package, sudo hwinfo --usb gives a more detailed inventory. Match the ID and check each interface. In the QuickCam example, snd-usb-audio handled the microphone. That tells you nothing about video capture.</p>
+<p>lsmod | grep uvcvideo<br/>sudo journalctl -k -b | grep -Ei 'uvc|video|usb|firmware'</p>
+<p>lsmod lists loaded modules. An empty result can also mean the driver is built into the kernel. On systems with systemd, the second command shows matching kernel messages from this boot. Look for errors at the time you connected the camera.</p>
+<p>If a known UVC camera has no bound driver, try sudo modprobe uvcvideo, reconnect it and repeat lsusb -t. This loads an available module. If it’s missing, check your distribution’s kernel packages for the version shown by uname -r. Older non-UVC models may use a driver from the gspca family. Check the exact USB ID before choosing a driver.</p>
+<h2 id="h.hqqhu57cvloh_l">Which /dev/video device is the webcam?</h2>
+<p>v4l2-ctl --list-devices<br/>ls -l /dev/video*</p>
+<p>Video4Linux2 (V4L2) exposes devices as files. One webcam can provide video on /dev/video2 and metadata on /dev/video3. A virtual camera might already occupy /dev/video0. Find your camera’s name in the first command’s output and substitute its path below. Numbers can change after a reboot.</p>
+<p>v4l2-ctl -d /dev/video2 --all<br/>v4l2-ctl -d /dev/video2 --list-formats-ext</p>
+<p>Under Device Caps, look for Video Capture. If you see only Metadata Capture, try the next path under the same camera. The second command lists supported formats, resolutions and frame rates.</p>
+<h3 id="h.uouwl2sz03yq_l">Test 30 frames without saving a recording</h3>
+<pre>v4l2-ctl -d /dev/video2 --stream-mmap --stream-count=30</pre>
+<p>Run this as your normal user. If it completes successfully, the device delivered frames. They could still be black. If the test stalls, press Ctrl+C. For an error about unsupported streaming, check the node and try the desktop preview too.</p>
+<p>With FFplay installed, preview the image locally. Press Q to quit.</p>
+<pre>ffplay -f v4l2 -i /dev/video2</pre>
+<p>For black or frozen video, check the shutter again, select the color camera instead of an infrared sensor and try a lower supported resolution. If the camera works directly but freezes on a hub, disconnect other high-bandwidth USB devices and retest.</p>
+<h2 id="h.ue7yvlt5cqfv_l">Fix “Permission denied” or “Device or resource busy”</h2>
+<p>ls -l /dev/video2<br/>id -nG<br/>getfacl /dev/video2<br/>fuser -v /dev/video2</p>
+<p>Permission denied. Compare the device’s group with your groups. A plus sign after the mode bits can indicate an access control list. Look for effective read and write access for your account in getfacl (from acl). Many desktops grant access to the active local session. Try again from that session after signing out and back in.</p>
+<p>On systems that rely on the video group, ask the administrator to confirm that membership is appropriate. It can grant access to other devices too. Avoid making camera files world-writable or running a browser as root.</p>
+<p>Device busy. fuser (from psmisc) lists processes it can see using the device. Close the preview, recording app or browser tab normally and retry. An empty list can miss processes owned by other users.</p>
+<h2 id="h.w3vzjcdodwqq_l">Camera works locally but fails in a browser, Zoom or Teams</h2>
+<ol><li><p>Close the local test. In the call’s video settings, select the same physical camera and check the preview.</p></li><li><p>For a web meeting, open the site controls beside the address bar. Allow camera access for that meeting site, reload it and rejoin. Microphone permission is separate.</p></li><li><p>Check desktop privacy controls and any app-specific camera permission. Sandboxed apps may use a desktop portal and PipeWire. If only one packaged app fails, compare it with the browser version before changing drivers.</p></li></ol>
+<h2 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h2>
+<p>Use Cheese’s photo or video mode for a quick recording. For a script, these FFmpeg examples save one JPEG or five seconds of silent video in the current directory. Use a capture device you tested above.</p>
+<p>ffmpeg -f v4l2 -i /dev/video2 -frames:v 1 picture.jpg<br/>ffmpeg -f v4l2 -i /dev/video2 -t 5 -an clip.mkv</p>
+<p>For a daily meter reading, use a different filename each day and check that the scheduled account has camera access. If available, use a stable path under /dev/v4l/by-id/ so a new USB device won’t change which camera you record.</p>
+<p>For more detail, see the <a href="https://docs.kernel.org/userspace-api/media/v4l/open.html">kernel guide to V4L2 devices</a>, <a href="https://manpages.debian.org/trixie/v4l-utils/v4l2-ctl.1.en.html">v4l2-ctl manual</a> and <a href="https://ffmpeg.org/ffmpeg-devices.html#video4linux2_002c-v4l2">FFmpeg capture examples</a>.</p>
+<p>Still stuck? Share your distribution, kernel version, camera ID and the first error in <a href="https://discord.gg/yhsjmGZTT">LinuxIntro’s Discord</a>. Remove serial numbers and personal details first.</p>
+<small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>
