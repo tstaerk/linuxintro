@@ -7,45 +7,45 @@
 <ul><li><p><a href="#h.nfl0mad5i8q7_l">1 Understand strace's output</a></p></li><li><p><a href="#h.nqqulgv8e5he_l">2 strace start options</a></p></li><li><p><a href="#h.g0ncd6dcvpa3_l">3 limitations</a></p></li><li><p><a href="#h.uacwgav23kva_l">4 Examples</a></p></li><li><p><a href="#h.wb7hz0cx4ml8_l">5 interprocess communication</a></p><ul><li><p><a href="#h.xen7mvmtp99j_l">5.1 via sockets</a></p></li><li><p><a href="#h.9huiuduiuv4x_l">5.2 via pipes</a></p></li></ul></li><li><p><a href="#h.nccmkytb7esj_l">6 Search for a syscall</a></p></li><li><p><a href="#h.eyqxzx87n97e_l">7 Performance analysis</a></p></li><li><p><a href="#h.w5qnt9ffcna9_l">8 See also</a></p></li></ul>
 <h2 id="h.nfl0mad5i8q7_l">Understand strace's output</h2>
 <p>Let's start with a real-world example: You want to troubleShoot sound on your computer. You know that speaker-test does some test noise. To find out what exactly happens, issue:</p>
-<p># strace -s 99 -ff speaker-test</p>
+<pre><code># strace -s 99 -ff speaker-test</code></pre>
 <p>You will find a lot of lines like</p>
-<p>[pid 15287] write(6, "W", 1)            = 1</p>
-<p>[pid 15287] recvmsg(7, {msg_name(0)=NULL, msg_iov(1)=[{"L\0\0\0\2L\0\0\2+U\0\0\0\0\0\31vqU\0\0\0\0\0\0\0\0001TU \240\326\0\4\252\354TU \240\326\0\4\262%r\0\0\0\0\0\20\0\0r\0\0\0\0\0\2\260\220R\0\0\0\0\0\0\0\0R\0\0\0\0\0\2\260\220", 83}], msg_controllen=24, {cmsg_len=24, cmsg_level=SOL_SOCKET, cmsg_type=SCM_CREDENTIALS{pid=2289, uid=0, gid=0}}, msg_flags=0}, 0) = 83</p>
-<p>[pid 15287] write(6, "W", 1)            = 1</p>
+<pre><code>[pid 15287] write(6, "W", 1)            = 1
+[pid 15287] recvmsg(7, {msg_name(0)=NULL, msg_iov(1)=[{"L\0\0\0\2L\0\0\2+U\0\0\0\0\0\31vqU\0\0\0\0\0\0\0\0001TU \240\326\0\4\252\354TU \240\326\0\4\262%r\0\0\0\0\0\20\0\0r\0\0\0\0\0\2\260\220R\0\0\0\0\0\0\0\0R\0\0\0\0\0\2\260\220", 83}], msg_controllen=24, {cmsg_len=24, cmsg_level=SOL_SOCKET, cmsg_type=SCM_CREDENTIALS{pid=2289, uid=0, gid=0}}, msg_flags=0}, 0) = 83
+[pid 15287] write(6, "W", 1)            = 1</code></pre>
 <p>Looks complicated, right? But fear not, every line follows the same pattern:</p>
-<p>[pid process id] syscall(parameters) = return code</p>
+<pre><code>[pid process id] syscall(parameters) = return code</code></pre>
 <p>You will only find the first column with the process id if you use the -ff option (follow sub-processes). For the syscall (write or recvmsg in the above example) it is easy to obtain information - just type</p>
-<p>man 2 syscall</p>
+<pre><code>man 2 syscall</code></pre>
 <p>in the above example</p>
-<p>man 2 write</p>
+<pre><code>man 2 write</code></pre>
 <p>and</p>
-<p>man 2 recvmsg</p>
+<pre><code>man 2 recvmsg</code></pre>
 <p>And you will find abundant information what the syscall does. If you understand 50% you are doing well :) The return code will also be documented in the syscall's man page.</p>
 <p>So what happens here? Obviously speaker-test calls the kernel's recvmsg method. The interesting thing we get from man 2 recvmsg is that the first parameter is sockfd, the file descriptor of a socket. So it hands over a socket as a parameter. Let's look at process' file descriptors:</p>
-<p>cd /proc/15287/fd</p>
-<p> ls -l</p>
-<p> total 0</p>
-<p> lrwx------ 1 root root 64 Apr  4 22:55 0 -&gt; /dev/pts/4</p>
-<p> lrwx------ 1 root root 64 Apr  4 22:55 1 -&gt; /dev/pts/4</p>
-<p> lrwx------ 1 root root 64 Apr  4 22:55 2 -&gt; /dev/pts/4</p>
-<p> lr-x------ 1 root root 64 Apr  4 22:55 3 -&gt; pipe:[297487]</p>
-<p> l-wx------ 1 root root 64 Apr  4 22:55 4 -&gt; pipe:[297487]</p>
-<p> lr-x------ 1 root root 64 Apr  4 22:55 5 -&gt; pipe:[297488]</p>
-<p> l-wx------ 1 root root 64 Apr  4 22:55 6 -&gt; pipe:[297488] </p>
-<p> lrwx------ 1 root root 64 Apr  4 22:55 7 -&gt; socket:[297495]</p>
+<pre><code>cd /proc/15287/fd
+ ls -l
+ total 0
+ lrwx------ 1 root root 64 Apr  4 22:55 0 -&gt; /dev/pts/4
+ lrwx------ 1 root root 64 Apr  4 22:55 1 -&gt; /dev/pts/4
+ lrwx------ 1 root root 64 Apr  4 22:55 2 -&gt; /dev/pts/4
+ lr-x------ 1 root root 64 Apr  4 22:55 3 -&gt; pipe:[297487]
+ l-wx------ 1 root root 64 Apr  4 22:55 4 -&gt; pipe:[297487]
+ lr-x------ 1 root root 64 Apr  4 22:55 5 -&gt; pipe:[297488]
+ l-wx------ 1 root root 64 Apr  4 22:55 6 -&gt; pipe:[297488] 
+ lrwx------ 1 root root 64 Apr  4 22:55 7 -&gt; socket:[297495]</code></pre>
 <p>aha! file descriptor 7 is the unix socket 297495. Let's look what this is connected to:</p>
-<p>ss -p | grep 297495</p>
-<p> u_str  ESTAB      0      0      /run/user/0/pulse/native 297496                * 297495  users:(("pulseaudio",2289,28))</p>
-<p> u_str  ESTAB      0      0                    * 297495                * 297496  users:(("speaker-test",15286,7))</p>
+<pre><code>ss -p | grep 297495
+ u_str  ESTAB      0      0      /run/user/0/pulse/native 297496                * 297495  users:(("pulseaudio",2289,28))
+ u_str  ESTAB      0      0                    * 297495                * 297496  users:(("speaker-test",15286,7))</code></pre>
 <p>We see - the socket 297495 is connected to the socket 297496. What is written into 297495 will be readable from 297496 and the other way round. This couple of sockets connects the speaker-test process with the pulseaudio process. 2289 is pulseaudio's process id, and 15286 is the root process id of speaker-test. This system is using pulseaudio for sound which is an important information for troubleshooting sound. In my example I had been messing around with pulseaudio's configuration and I could fix the problem quickly once I understood I was using it.</p>
 <h2 id="h.nqqulgv8e5he_l">strace start options</h2>
 <p>You can start a new process with strace or you can attach strace to an already running process. To start a new process just put strace in front of its command:</p>
-<p>strace -s 99 -ff ls</p>
+<pre><code>strace -s 99 -ff ls</code></pre>
 <p>To attach strace to an already running process, in this example firefox, find out the process' id:</p>
-<p>ps -A | grep firefox</p>
-<p>2728 pts/1    00:00:02 firefox</p>
+<pre><code>ps -A | grep firefox
+2728 pts/1    00:00:02 firefox</code></pre>
 <p>Then call strace with the id as parameter:</p>
-<p>strace -s 99 -ff -p 2728</p>
+<pre><code>strace -s 99 -ff -p 2728</code></pre>
 <h2 id="h.g0ncd6dcvpa3_l">limitations</h2>
 <p>strace will show you all syscalls from a process, and that's it. This also mean that if your process hangs in an endless loop that does not do any syscall, strace will not show anything.</p>
 <h2 id="h.uacwgav23kva_l">Examples</h2>
@@ -55,75 +55,75 @@
 <ul><li><p>via network</p></li><li><p>via sockets</p></li><li><p>via pipes</p></li><li><p>via shared memory</p></li><li><p>by writing into files</p></li></ul>
 <h2 id="h.xen7mvmtp99j_l">via sockets</h2>
 <p>For example when using strace to troubleshoot sound you may see that speaker-test receives messages from file descriptor 7:</p>
-<p>strace -s 99 -ffp 32681</p>
-<p> [pid 32682] recvmsg(7, {msg_name(0)=NULL, msg_iov(1)=[{"L\0\0\0\2L\0\0\0}U\0\0\0\0\0\22\10\277U\0\0\0\0\0\0\0\0001TU b|\0\17(\347TU b|\0\0175\342r\0\0\0\0\0\20\0\0r\0\0\0\0\0\2\260\220R\0\0\0\0\0\0\0\0R\0\0\0\0\0\2\260\220", 83}], msg_controllen=24, {cmsg_len=24, cmsg_level=SOL_SOCKET, cmsg_type=SCM_CREDENTIALS{pid=2289, uid=0, gid=0}}, msg_flags=0}, 0) = 83</p>
+<pre><code>strace -s 99 -ffp 32681
+ [pid 32682] recvmsg(7, {msg_name(0)=NULL, msg_iov(1)=[{"L\0\0\0\2L\0\0\0}U\0\0\0\0\0\22\10\277U\0\0\0\0\0\0\0\0001TU b|\0\17(\347TU b|\0\0175\342r\0\0\0\0\0\20\0\0r\0\0\0\0\0\2\260\220R\0\0\0\0\0\0\0\0R\0\0\0\0\0\2\260\220", 83}], msg_controllen=24, {cmsg_len=24, cmsg_level=SOL_SOCKET, cmsg_type=SCM_CREDENTIALS{pid=2289, uid=0, gid=0}}, msg_flags=0}, 0) = 83</code></pre>
 <p>Now let's find out what file descriptor 7 of process 32681 is:</p>
-<p>ll /proc/32681/fd/7</p>
-<p> lrwx------ 1 root root 64 Apr  4 18:17 /proc/32681/fd/7 -&gt; socket:[198064]</p>
+<pre><code>ll /proc/32681/fd/7
+ lrwx------ 1 root root 64 Apr  4 18:17 /proc/32681/fd/7 -&gt; socket:[198064]</code></pre>
 <p>So it is unix socket 198064. Let's find out what process it is:</p>
-<p># ss -p | grep 198064</p>
-<p> u_str  ESTAB      0      0                    * 198064                * 198065  users:(("speaker-test",32681,7))</p>
-<p> u_str  ESTAB      0      0      /run/user/0/pulse/native 198065                * 198064  users:(("pulseaudio",2289,28))</p>
+<pre><code># ss -p | grep 198064
+ u_str  ESTAB      0      0                    * 198064                * 198065  users:(("speaker-test",32681,7))
+ u_str  ESTAB      0      0      /run/user/0/pulse/native 198065                * 198064  users:(("pulseaudio",2289,28))</code></pre>
 <h2 id="h.9huiuduiuv4x_l">via pipes</h2>
 <p>Let's construct a situation where processes communicate via pipes. The following command will create two processes, cat writing random data to a pipe and grep reading it:</p>
-<p>cat /dev/urandom | grep "To be or not to be, that is the question"</p>
+<pre><code>cat /dev/urandom | grep "To be or not to be, that is the question"</code></pre>
 <p>Let's find the process IDs:</p>
-<p>ps -A | grep -E "cat|grep"</p>
-<p>  8654 pts/1    00:10:30 cat</p>
-<p>  8655 pts/1    00:00:04 grep</p>
-<p> 10949 pts/2    00:00:00 grep</p>
+<pre><code>ps -A | grep -E "cat|grep"
+  8654 pts/1    00:10:30 cat
+  8655 pts/1    00:00:04 grep
+ 10949 pts/2    00:00:00 grep</code></pre>
 <p>Let's look at cat's file descriptors:</p>
-<p>cd /proc/8654/fd</p>
-<p>ll</p>
-<p>total 0</p>
-<p>lrwx------ 1 root root 64 Apr  6 11:40 0 -&gt; /dev/pts/1</p>
-<p>l-wx------ 1 root root 64 Apr  6 11:40 1 -&gt; pipe:[70679]</p>
-<p>lrwx------ 1 root root 64 Apr  6 11:39 2 -&gt; /dev/pts/1</p>
-<p>lr-x------ 1 root root 64 Apr  6 11:40 3 -&gt; /dev/urandom</p>
+<pre><code>cd /proc/8654/fd
+ll
+total 0
+lrwx------ 1 root root 64 Apr  6 11:40 0 -&gt; /dev/pts/1
+l-wx------ 1 root root 64 Apr  6 11:40 1 -&gt; pipe:[70679]
+lrwx------ 1 root root 64 Apr  6 11:39 2 -&gt; /dev/pts/1
+lr-x------ 1 root root 64 Apr  6 11:40 3 -&gt; /dev/urandom</code></pre>
 <p>So cat is communicating with a pipe numbered 70679. Let's see if we can find the other process that is reading from it:</p>
-<p>lsof | grep 70679</p>
-<p> cat        8654            root    1w     FIFO        0,8      0t0      70679 pipe</p>
-<p> grep       8655            root    0r     FIFO        0,8      0t0      70679 pipe</p>
+<pre><code>lsof | grep 70679
+ cat        8654            root    1w     FIFO        0,8      0t0      70679 pipe
+ grep       8655            root    0r     FIFO        0,8      0t0      70679 pipe</code></pre>
 <p>Works. We can use the command lsof to find the processes involved into pipe communication.</p>
 <h2 id="h.nccmkytb7esj_l">Search for a syscall</h2>
 <p>With strace, you can search for a special syscall. For example,</p>
-<p>strace -e open command</p>
+<pre><code>strace -e open command</code></pre>
 <p>will show you all files that have been touched (opened) by command. This can be used e.g. to find out where configuration changes are stored.</p>
 <h2 id="h.eyqxzx87n97e_l">Performance analysis</h2>
 <p>With strace, you can find out the biggest time-consuming syscalls during a program run:</p>
-<p>strace -c ls -R</p>
-<p> Entries  Repository  Root</p>
-<p> % time     seconds  usecs/call     calls    errors syscall</p>
-<p> ------ ----------- ----------- --------- --------- ----------------</p>
-<p>  67.09    0.412153          14     29664           getdents64</p>
-<p>  27.70    0.170168          11     14849        14 open</p>
-<p>   4.24    0.026043           0    123740           write</p>
-<p>   0.72    0.004443           0     14837           close</p>
-<p>   0.20    0.001204           0     14836           fstat</p>
-<p>   0.05    0.000285         285         1           execve</p>
-<p>   0.00    0.000000           0        12           read</p>
-<p>   0.00    0.000000           0         4         3 stat</p>
-<p>   0.00    0.000000           0        33           mmap</p>
-<p>   0.00    0.000000           0        18           mprotect</p>
-<p>   0.00    0.000000           0         4           munmap</p>
-<p>   0.00    0.000000           0        12           brk</p>
-<p>   0.00    0.000000           0         2           rt_sigaction</p>
-<p>   0.00    0.000000           0         1           rt_sigprocmask</p>
-<p>   0.00    0.000000           0         2           ioctl</p>
-<p>   0.00    0.000000           0         1         1 access</p>
-<p>   0.00    0.000000           0         3           mremap</p>
-<p>   0.00    0.000000           0         1           fcntl</p>
-<p>   0.00    0.000000           0         1           getrlimit</p>
-<p>   0.00    0.000000           0         1           statfs</p>
-<p>   0.00    0.000000           0         1           arch_prctl</p>
-<p>   0.00    0.000000           0         3         1 futex</p>
-<p>   0.00    0.000000           0         1           set_tid_address</p>
-<p>   0.00    0.000000           0         8           fadvise64</p>
-<p>   0.00    0.000000           0         1           set_robust_list</p>
-<p> ------ ----------- ----------- --------- --------- ----------------</p>
-<p> 100.00    0.614296                198036        19 total</p>
+<pre><code>strace -c ls -R
+ Entries  Repository  Root
+ % time     seconds  usecs/call     calls    errors syscall
+ ------ ----------- ----------- --------- --------- ----------------
+  67.09    0.412153          14     29664           getdents64
+  27.70    0.170168          11     14849        14 open
+   4.24    0.026043           0    123740           write
+   0.72    0.004443           0     14837           close
+   0.20    0.001204           0     14836           fstat
+   0.05    0.000285         285         1           execve
+   0.00    0.000000           0        12           read
+   0.00    0.000000           0         4         3 stat
+   0.00    0.000000           0        33           mmap
+   0.00    0.000000           0        18           mprotect
+   0.00    0.000000           0         4           munmap
+   0.00    0.000000           0        12           brk
+   0.00    0.000000           0         2           rt_sigaction
+   0.00    0.000000           0         1           rt_sigprocmask
+   0.00    0.000000           0         2           ioctl
+   0.00    0.000000           0         1         1 access
+   0.00    0.000000           0         3           mremap
+   0.00    0.000000           0         1           fcntl
+   0.00    0.000000           0         1           getrlimit
+   0.00    0.000000           0         1           statfs
+   0.00    0.000000           0         1           arch_prctl
+   0.00    0.000000           0         3         1 futex
+   0.00    0.000000           0         1           set_tid_address
+   0.00    0.000000           0         8           fadvise64
+   0.00    0.000000           0         1           set_robust_list
+ ------ ----------- ----------- --------- --------- ----------------
+ 100.00    0.614296                198036        19 total</code></pre>
 <p>Now you go</p>
-<p><a href="http://linux.die.net/man/2/getdents64">man 2 getdents64</a></p>
+<pre><code><a href="http://linux.die.net/man/2/getdents64">man 2 getdents64</a></code></pre>
 <p>to find out what that syscall is about.</p>
 <h2 id="h.w5qnt9ffcna9_l">See also</h2>
 <ul><li><p>gdb, allowing you to monitor every action of a process</p></li><li><p><a href="http://linux.die.net/man/1/strace">man strace</a></p></li><li><p><a href="http://try-linux.blogspot.de/2013/12/how-to-strace-process.html">http://try-linux.blogspot.de/2013/12/how-to-strace-process.html</a></p></li><li><p><a href="http://scn.sap.com/community/linux/blog/2014/04/11/dispwork-running-but-not-connected-to-message-server#">http://scn.sap.com/community/linux/blog/2014/04/11/dispwork-running-but-not-connected-to-message-server#</a></p></li><li><p>TCPDump</p></li></ul>

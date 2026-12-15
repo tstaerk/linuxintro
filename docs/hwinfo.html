@@ -6,38 +6,43 @@
 <h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
 <p>Open Terminal and run the command for your distribution. If you’re unsure which one you use, run cat /etc/os-release and look for PRETTY_NAME.</p>
 <p>Ubuntu, Linux Mint and Debian</p>
-<p>sudo apt update<br/>sudo apt install hwinfo</p>
+<pre><code>sudo apt update
+sudo apt install hwinfo</code></pre>
 <p>openSUSE</p>
-<pre>sudo zypper install hwinfo</pre>
+<pre><code>sudo zypper install hwinfo</code></pre>
 <p>Fedora</p>
-<pre>sudo dnf install hwinfo</pre>
+<pre><code>sudo dnf install hwinfo</code></pre>
 <h2 id="h.b4mw33y1ys4u_l">Get a quick hardware inventory</h2>
-<pre>sudo hwinfo --short</pre>
+<pre><code>sudo hwinfo --short</code></pre>
 <p>Look down the left side for categories such as processor, graphics card and disk. The short view is useful when you want a model name without scrolling through driver details. Some probes need administrator access, so these examples use sudo.</p>
 <p>To narrow the list, add one or more hardware classes. For example, this shows just disks and network adapters.</p>
-<pre>sudo hwinfo --short --disk --netcard</pre>
+<pre><code>sudo hwinfo --short --disk --netcard</code></pre>
 <h2 id="h.lb8u2fx2pbwp_l">Which driver is my Wi-Fi adapter using?</h2>
-<pre>sudo hwinfo --netcard</pre>
+<pre><code>sudo hwinfo --netcard</code></pre>
 <p>Find the wireless adapter by its model. A laptop may also list a wired Ethernet controller. Here’s an illustrative excerpt for an Intel adapter.</p>
-<p>Model: "Intel Wi-Fi 6 AX200"<br/>Driver: "iwlwifi"<br/>Driver Modules: "iwlwifi"<br/>Device File: wlp2s0</p>
+<pre><code>Model: "Intel Wi-Fi 6 AX200"
+Driver: "iwlwifi"
+Driver Modules: "iwlwifi"
+Device File: wlp2s0</code></pre>
 <ul><li><p>Model identifies the hardware. If the name is generic, use the numeric vendor and device IDs when looking up support.</p></li><li><p>Driver shows the driver associated with the device. Here Linux has attached iwlwifi. You can still have a blocked radio, missing firmware or a connection problem.</p></li><li><p>Driver Modules lists the associated kernel modules. A suggested module under Driver Info may be a candidate. Check the actual Driver line before assuming it’s active.</p></li><li><p>Device File can show the network interface name. In this example, run ip link show wlp2s0 to check its state. Substitute the name from your own report.</p></li></ul>
 <h2 id="h.u55thc5261c9_l">Find a USB webcam that an app can’t see</h2>
-<pre>sudo hwinfo --usb</pre>
+<pre><code>sudo hwinfo --usb</code></pre>
 <p>For an external webcam, compare the output before and after plugging it in. Look for the new device’s model and USB IDs. One camera can have separate entries for its microphone and video interfaces.</p>
 <p>If you see snd-usb-audio, you’ve found the audio driver. Look for uvcvideo on the video interface of a USB Video Class camera. To test whether the camera actually delivers frames, follow the <a href="webcam.html">Linux webcam troubleshooting guide</a>.</p>
 <h2 id="h.fenk8o7lmgqg_l">Which disks are installed?</h2>
 <p>Start with the short list. For details about a specific drive, replace /dev/sda with the path from your list, such as /dev/nvme0n1.</p>
-<p>sudo hwinfo --short --disk<br/>sudo hwinfo --disk --only /dev/sda</p>
+<pre><code>sudo hwinfo --short --disk
+sudo hwinfo --disk --only /dev/sda</code></pre>
 <p>Check Model, Device File and Capacity together. To see which partitions belong to which drive and where they’re mounted, compare the result with lsblk -o NAME,SIZE,TYPE,MODEL,MOUNTPOINTS. A hardware RAID controller may expose only a logical disk to Linux.</p>
 <h2 id="h.owmbwui1m5on_l">Check your graphics card and monitor</h2>
 <p>Graphics · Check which GPUs and drivers Linux sees, especially on laptops with two GPUs.</p>
-<pre>sudo hwinfo --gfxcard</pre>
+<pre><code>sudo hwinfo --gfxcard</code></pre>
 <p>For display information, try sudo hwinfo --monitor. If you’re looking for available resolutions, check your desktop’s Displays settings. On X11, xrandr --query lists modes for each output. On Wayland, use the desktop settings for the physical display.</p>
 <h2 id="h.k49wftte6hna_l">Check CPU and memory</h2>
 <p>Processor and memory · Get a compact overview without listing every USB or PCI device.</p>
-<pre>sudo hwinfo --short --cpu --memory</pre>
+<pre><code>sudo hwinfo --short --cpu --memory</code></pre>
 <h2 id="h.7u9kf9hr7sec_l">Save a report for support</h2>
-<pre>sudo hwinfo --netcard &gt; network-hardware.txt</pre>
+<pre><code>sudo hwinfo --netcard &gt; network-hardware.txt</code></pre>
 <p>This saves the network report in your current directory and replaces any file with that name. Open it in a text editor and remove MAC addresses, serial numbers and other unique identifiers before sharing. Include the model, driver and exact error message.</p>
 <p>For all options, run hwinfo --help or read the <a href="https://manpages.debian.org/trixie/hwinfo/hwinfo.8.en.html">hwinfo manual</a>. The <a href="https://github.com/openSUSE/hwinfo">openSUSE hwinfo project</a> has more examples.</p>
 <small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>

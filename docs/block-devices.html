@@ -10,31 +10,31 @@
 <p>It is important to understand the ideas behind the block sizes.</p>
 <h2 id="h.dv1f08ev3opt_l">Disk block sizes</h2>
 <p>Typically, a hard disk cannot read less than 512 bytes, if you want to read less, read 512 bytes and discard the rest. This is why dd reads one block à 512 bytes in the following example:</p>
-<p>tweedleburg:~ # dd if=/dev/sda1 of=/dev/null count=1</p>
-<p>1+0 records in</p>
-<p>1+0 records out</p>
-<p>512 bytes (512 B) copied, 1.8977e-05 s, 27.0 MB/s</p>
+<pre><code>tweedleburg:~ # dd if=/dev/sda1 of=/dev/null count=1
+1+0 records in
+1+0 records out
+512 bytes (512 B) copied, 1.8977e-05 s, 27.0 MB/s</code></pre>
 <h2 id="h.58zjpfu332u6_l">File system block sizes</h2>
 <p>On the other hand, every file system needs to split up a partition into blocks to store files and file parts. This is why there is a different block size for a file system as you can see here:</p>
-<p>$ stat -f .</p>
-<p> File: "."</p>
-<p>   ID: 84bc409db75bdd32 Namelen: 255     Type: ext2/ext3</p>
-<p>Block size: 4096       Fundamental block size: 4096</p>
-<p>Blocks: Total: 2531650    Free: 1704179    Available: 1570650</p>
-<p>Inodes: Total: 647168     Free: 567361</p>
+<pre><code>$ stat -f .
+ File: "."
+   ID: 84bc409db75bdd32 Namelen: 255     Type: ext2/ext3
+Block size: 4096       Fundamental block size: 4096
+Blocks: Total: 2531650    Free: 1704179    Available: 1570650
+Inodes: Total: 647168     Free: 567361</code></pre>
 <p>So, if you store a file in this file system, it will be stored in a 4096-byte-block, that means, even if your file only contains 6 bytes, it will take away 4096 bytes from your disk’s capacity:</p>
-<p>$ df .</p>
-<p>Filesystem     1K-blocks    Used Available Use% Mounted on</p>
-<p>/dev/sda1       10126600 3309884   6282600  35% /</p>
-<p>$ echo hello&gt;world</p>
-<p>$ ls -l world</p>
-<p>-rw-r--r-- 1 thorsten_staerk_de thorsten_staerk_de 6 Apr  1 06:17 world</p>
-<p>$ df .</p>
-<p>Filesystem     1K-blocks    Used Available Use% Mounted on</p>
-<p>/dev/sda1       10126600 3309888   6282596  35% /</p>
-<p>$ du -sch world</p>
-<p>4.0K    world</p>
-<p>4.0K    total</p>
+<pre><code>$ df .
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/sda1       10126600 3309884   6282600  35% /
+$ echo hello&gt;world
+$ ls -l world
+-rw-r--r-- 1 thorsten_staerk_de thorsten_staerk_de 6 Apr  1 06:17 world
+$ df .
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/sda1       10126600 3309888   6282596  35% /
+$ du -sch world
+4.0K    world
+4.0K    total</code></pre>
 <h2 id="h.s7jhvvayi5um_l">Kernel block size</h2>
 <p>Also the kernel has its own block size. This is relevant e.g. for vmstat. In the vmstat man page you find the statement</p>
 <p>All linux blocks are currently 1024 bytes.</p>
@@ -54,28 +54,28 @@
 <h2 id="h.mmdr78wiag94_l">How to…</h2>
 <h2 id="h.g336v4ngf5g9_l">Find out the size of a block device</h2>
 <p>To find out the size of the block device /dev/sda:</p>
-<p>fdisk -l /dev/sda</p>
+<pre><code>fdisk -l /dev/sda</code></pre>
 <p>or, a bit harder to read:</p>
-<p>hwinfo --block</p>
+<pre><code>hwinfo --block</code></pre>
 <h2 id="h.au7769kgxjh0_l">Find out the file system stored on a block device</h2>
 <p>A file system will typically be stored in a partition, not directly in a block device. To find all partitions on /dev/sda use</p>
-<p>fdisk -l /dev/sda</p>
+<pre><code>fdisk -l /dev/sda</code></pre>
 <p>To find out what file system is stored on /dev/sda1 use</p>
-<p>file -s /dev/sda1</p>
+<pre><code>file -s /dev/sda1</code></pre>
 <h2 id="h.ndyewvsah4mo_l">Find out the elevator algorithm</h2>
 <p>The elevator algorithm can be found like this:</p>
-<p>cat /sys/devices/platform/host7/session1/target7\:0\:0/7\:0\:0\:0/block/sdi/queue/scheduler</p>
-<p>noop anticipatory [deadline] cfq</p>
+<pre><code>cat /sys/devices/platform/host7/session1/target7\:0\:0/7\:0\:0\:0/block/sdi/queue/scheduler
+noop anticipatory [deadline] cfq</code></pre>
 <p>In this case, the deadline elevator algorithm is active.</p>
 <p>Or it may be found like this:</p>
-<p>cat /sys/class/block/sdb/queue/scheduler</p>
-<p>noop deadline [cfq]</p>
+<pre><code>cat /sys/class/block/sdb/queue/scheduler
+noop deadline [cfq]</code></pre>
 <p>You can switch the scheduler like this:</p>
-<p># cat /sys/class/block/sdb/queue/scheduler</p>
-<p>noop deadline [cfq]</p>
-<p># echo "noop"&gt;/sys/class/block/sdb/queue/scheduler</p>
-<p># cat /sys/class/block/sdb/queue/scheduler</p>
-<p>[noop] deadline cfq</p>
+<pre><code># cat /sys/class/block/sdb/queue/scheduler
+noop deadline [cfq]
+# echo "noop"&gt;/sys/class/block/sdb/queue/scheduler
+# cat /sys/class/block/sdb/queue/scheduler
+[noop] deadline cfq</code></pre>
 <h2 id="h.4vg7dvzcndhu_l">Associated commands</h2>
 <ul><li><p>dd</p></li><li><p>vmstat</p></li><li><p><a href="http://linux.die.net/man/1/iostat">iostat</a></p></li><li><p>stat</p></li><li><p><a href="https://www.howtogeek.com/106873/how-to-use-fdisk-to-manage-partitions-on-linux/">fdisk</a></p></li><li><p><a href="hwinfo.html">hwinfo</a> — block</p></li><li><p><a href="hwinfo.html">hwinfo</a> — partition</p></li><li><p>file -s /dev/sda : finds out the filesystem type of /dev/sda</p></li></ul>
 <small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>
