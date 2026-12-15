@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "wrangler": "4.173.1"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check.mjs",
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787"
+  }
+}

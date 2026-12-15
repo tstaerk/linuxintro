@@ -1,0 +1,5 @@
+/Babe https://tstaerk.github.io/BaBE/ 301
+/wiki/Hwinfo /hwinfo 301
+/wiki/Set_up_a_Webcam_with_Linux /webcam 301
+/wiki/Blocks,_block_devices_and_block_sizes /block-devices 301
+/wiki/Strace:_what_a_process_does /strace 301
