@@ -3,14 +3,11 @@
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav><a href="home.html">Home</a><a href="webcam.html">Webcam</a><a href="hwinfo.html" aria-current="page">hwinfo</a><a href="block-devices.html">Block devices</a><a href="Babe.html">Shell guide</a><a href="strace.html">strace</a></nav></header>
 <main><h1 id="h.57kss2j5f4v">hwinfo on Linux: Installation and Examples</h1>
 <p><strong>hwinfo</strong> is a command you run in a Linux terminal to find out which hardware your computer has detected. It shows you the model of a device, the name Linux gave it and the driver it uses.</p>
+<p>In this terminal, the command <code>sudo hwinfo --netcard</code> lists network adapters:</p>
 <a id="netcard-screen" href="hwinfo-netcard.png"><img src="hwinfo-netcard.png" width="978" height="734" style="height:auto" alt="VirtualBox terminal showing sudo hwinfo --netcard reporting an Intel PRO/1000 MT Desktop Adapter on enp0s3 with the e1000 driver active and a link detected."></a>
-<p>In this terminal, the command <code>sudo hwinfo --netcard</code> lists network adapters. The first line shows what you type. Below it, you can see the password prompt and the hardware details. <a href="#h.lb8u2fx2pbwp_l">Learn how to read this output</a>.</p>
-<h2 id="h.fenk8o7lmgqg_l">Example</h2>
-<p>You plug in a USB stick and wait for it to appear in the file manager. Nothing happens. Did Linux notice the stick? Did it recognize it as a disk? Or is the disk ready and you just need to open it?</p>
-<p>Try the following experiment with a USB stick. You can follow along even if the stick works perfectly. If your terminal says <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
-
-<h3>How to identify a USB stick with hwinfo</h3>
-<p>With the USB stick unplugged, open a terminal and type <code>hwinfo --short --disk</code>. The green text is the prompt your terminal displays. Type only the command after the dollar sign.</p>
+<p>The first line shows what you type. Below it, you can see the password prompt and the hardware details. <a href="#h.lb8u2fx2pbwp_l">Learn how to read this output</a>.</p>
+<h2 id="h.fenk8o7lmgqg_l">How to identify a USB stick with hwinfo</h2>
+<p>With the USB stick unplugged, open a terminal and type <code>hwinfo --short --disk</code>. The green text is the prompt your terminal displays. Type only the command after the dollar sign. If your terminal says <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
 <pre><code><span class="prompt">user@computer:~$</span> hwinfo --short --disk
 disk:
   /dev/sda             VBOX HARDDISK</code></pre>
