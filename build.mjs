@@ -23,7 +23,6 @@ for (const file of readdirSync('docs', { withFileTypes: true })) {
   for (const suffix of ['/', '.html']) rules.push(alias + suffix + ' ' + canonical + ' 301');
   if (route === canonical) routes.push(origin + canonical);
   const html = readFileSync('docs/' + file.name, 'utf8')
-    .replaceAll('href="Babe.html"', 'href="https://tstaerk.github.io/BaBE/"')
     .replace('</title>', '</title>\n<link rel="canonical" href="' + origin + canonical + '">')
     .replace(/(href|src)="(?![a-z]+:|#|\/)([^"]+)"/gi, (_, attr, value) => {
       const path = value.replace(/\.html(?=[?#]|$)/, '').replace(/^(index|home)$/, '');

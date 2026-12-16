@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
 const site = 'https://linuxintro.org';
-const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace'];
+const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const redirects = new Map(read('dist/_redirects').trim().split('\n').map(line => line.split(' ').slice(0,2)));
 async function check(path, status = 200, target) {
@@ -50,14 +50,14 @@ try {
       links: Array.from(document.links, a=>a.getAttribute('href')),
       ids: Array.from(document.querySelectorAll('[id]'), el=>el.id),
       assets: Array.from(document.querySelectorAll('img,link[rel=stylesheet],link[rel=icon],script[src]'), el=>el.src||el.href),
-      loaded: Array.from(document.images).every(i=>i.naturalWidth>0) && getComputedStyle(document.querySelector('header')).display==='flex',
+      loaded: Array.from(document.images).every(i=>i.naturalWidth>0) && getComputedStyle(document.querySelector('header')).display===(location.pathname==='/shell-guide'?'grid':'flex'),
       fits: document.documentElement.scrollWidth <= innerWidth
     }));
     assert(data.loaded && data.fits, path + ' mobile layout or assets');
     for (const url of data.assets) assets.add(new URL(url).pathname);
     for (const href of data.links) {
       if (href.startsWith('#')) assert(data.ids.includes(href.slice(1)),href);
-      else if (new URL(href, base).origin === base) assert(pages.includes(href) || data.assets.includes(new URL(href, base).href) || href==='/Babe',href);
+      else if (new URL(href, base).origin === base) assert(pages.includes(href) || data.assets.includes(new URL(href, base).href),href);
     }
   }
   for(const path of assets) await check(path);

@@ -1,4 +1,6 @@
-/Babe https://tstaerk.github.io/BaBE/ 301
+/Babe /shell-guide 301
+/BaBE /shell-guide 301
+/babe /shell-guide 301
 /wiki/Hwinfo /hwinfo 301
 /wiki/Set_up_a_Webcam_with_Linux /webcam 301
 /wiki/Blocks,_block_devices_and_block_sizes /block-devices 301
