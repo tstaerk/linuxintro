@@ -2,47 +2,81 @@
 <title>hwinfo on Linux: Installation and Examples | LinuxIntro</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav><a href="home.html">Home</a><a href="webcam.html">Webcam</a><a href="hwinfo.html" aria-current="page">hwinfo</a><a href="block-devices.html">Block devices</a><a href="Babe.html">Shell guide</a><a href="strace.html">strace</a></nav></header>
 <main><h1 id="h.57kss2j5f4v">hwinfo on Linux: Installation and Examples</h1>
-<p>Use hwinfo to identify hardware on Linux, find the driver a device uses and collect details for a support request. If your Wi-Fi stopped working or a webcam won’t turn on, start with a short inventory, then inspect the device in detail.</p>
-<h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
-<p>Open Terminal and run the command for your distribution. If you’re unsure which one you use, run cat /etc/os-release and look for PRETTY_NAME.</p>
-<p>Ubuntu, Linux Mint and Debian</p>
-<pre><code>sudo apt update
-sudo apt install hwinfo</code></pre>
-<p>openSUSE</p>
-<pre><code>sudo zypper install hwinfo</code></pre>
-<p>Fedora</p>
-<pre><code>sudo dnf install hwinfo</code></pre>
-<h2 id="h.b4mw33y1ys4u_l">Get a quick hardware inventory</h2>
+<p>You plug in a USB stick and wait for it to appear in the file manager. Nothing happens. Did Linux notice the stick? Did it recognize it as a disk? Or is the disk ready and you just need to open it?</p>
+<p><strong>hwinfo</strong> is a Linux command that tells you which hardware your computer has detected. It can show you the model of a device, the name Linux gave it and the driver handling it. That gives you a place to start when a device won’t work.</p>
+<p>Try the following experiment with a USB stick. You can follow along even if the stick works perfectly. If your terminal says <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
+
+<h2 id="h.fenk8o7lmgqg_l">How to use hwinfo to identify a USB stick</h2>
+<p>Leave the stick unplugged for now. Open a terminal and ask hwinfo for a short list of disks. We use <code>sudo</code> because some hardware details require administrator access.</p>
+<pre><code>sudo hwinfo --short --disk</code></pre>
+<p>On a laptop with one internal drive, the list might look like this.</p>
+<pre><code>disk:
+  /dev/nvme0n1    Samsung SSD 980</code></pre>
+<p>Now insert the USB stick. Wait a few seconds, press the up arrow in the terminal to recall the last command and press Enter. Look for the new line.</p>
+<pre><code>disk:
+  /dev/nvme0n1    Samsung SSD 980
+  /dev/sda        SanDisk Ultra</code></pre>
+<p>In this example, <strong>/dev/sda is the USB stick</strong>. We know because it appeared when we plugged it in. On your computer, <code>/dev/sda</code> could be the internal drive. Always compare the two lists.</p>
+
+<h3>Where are the files?</h3>
+<p>Linux has detected the disk. To see the partitions on it and where you can access their files, run <code>lsblk</code> with the device name you just found.</p>
+<pre><code>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS /dev/sda</code></pre>
+<p>Here’s an example of a mounted USB stick.</p>
+<pre><code>NAME    SIZE TYPE MOUNTPOINTS
+sda    28.7G disk
+└─sda1 28.7G part /media/alex/TRAVEL</code></pre>
+<p>The disk is <code>sda</code>, its first partition is <code>sda1</code> and the files are in <code>/media/alex/TRAVEL</code>. If the partition’s mount point is blank, try selecting the drive in your file manager to mount it. If that fails, note the error message.</p>
+<p>For more on the difference between disks and partitions, see <a href="block-devices.html">Linux block devices</a>.</p>
+
+<h3>What if no new disk appears?</h3>
+<p>Check whether the stick shows up among the USB devices. Run this command with the stick unplugged and again after inserting it.</p>
+<pre><code>sudo hwinfo --short --usb</code></pre>
+<p>If a new USB device appears but the disk list stays the same, Linux detected a USB connection without finding a usable disk. Run the detailed command below and look for the stick’s model and driver. If neither list changes, try a different USB port directly on the computer.</p>
+<pre><code>sudo hwinfo --usb</code></pre>
+
+<h2 id="h.b4mw33y1ys4u_l">What else is in your computer?</h2>
+<p>Leave out <code>--disk</code> to get a quick inventory of all hardware categories.</p>
 <pre><code>sudo hwinfo --short</code></pre>
-<p>Look down the left side for categories such as processor, graphics card and disk. The short view is useful when you want a model name without scrolling through driver details. Some probes need administrator access, so these examples use sudo.</p>
-<p>To narrow the list, add one or more hardware classes. For example, this shows just disks and network adapters.</p>
-<pre><code>sudo hwinfo --short --disk --netcard</code></pre>
+<p>Keep <code>--short</code> when you want a list of names. Leave it out when you want details about a particular kind of hardware.</p>
+
 <h2 id="h.lb8u2fx2pbwp_l">Which driver is my Wi-Fi adapter using?</h2>
+<p>Suppose Wi-Fi stops working after an update. Before looking for a driver, find out which one Linux is using.</p>
 <pre><code>sudo hwinfo --netcard</code></pre>
-<p>Find the wireless adapter by its model. A laptop may also list a wired Ethernet controller. Here’s an illustrative excerpt for an Intel adapter.</p>
+<p>Look for your wireless adapter among the network devices. An Intel adapter might show these lines.</p>
 <pre><code>Model: "Intel Wi-Fi 6 AX200"
 Driver: "iwlwifi"
-Driver Modules: "iwlwifi"
 Device File: wlp2s0</code></pre>
-<ul><li><p>Model identifies the hardware. If the name is generic, use the numeric vendor and device IDs when looking up support.</p></li><li><p>Driver shows the driver associated with the device. Here Linux has attached iwlwifi. You can still have a blocked radio, missing firmware or a connection problem.</p></li><li><p>Driver Modules lists the associated kernel modules. A suggested module under Driver Info may be a candidate. Check the actual Driver line before assuming it’s active.</p></li><li><p>Device File can show the network interface name. In this example, run ip link show wlp2s0 to check its state. Substitute the name from your own report.</p></li></ul>
-<h2 id="h.u55thc5261c9_l">Find a USB webcam that an app can’t see</h2>
+<p>The adapter is an Intel AX200, the active driver is <code>iwlwifi</code> and the network interface is <code>wlp2s0</code>. A driver listed under <code>Driver Info</code> may only be a candidate. Check the <code>Driver</code> line to see what’s in use.</p>
+
+<h2 id="h.u55thc5261c9_l">Why does my webcam show up twice?</h2>
+<p>Try the same before-and-after experiment with a USB webcam.</p>
 <pre><code>sudo hwinfo --usb</code></pre>
-<p>For an external webcam, compare the output before and after plugging it in. Look for the new device’s model and USB IDs. One camera can have separate entries for its microphone and video interfaces.</p>
-<p>If you see snd-usb-audio, you’ve found the audio driver. Look for uvcvideo on the video interface of a USB Video Class camera. To test whether the camera actually delivers frames, follow the <a href="webcam.html">Linux webcam troubleshooting guide</a>.</p>
-<h2 id="h.fenk8o7lmgqg_l">Which disks are installed?</h2>
-<p>Start with the short list. For details about a specific drive, replace /dev/sda with the path from your list, such as /dev/nvme0n1.</p>
-<pre><code>sudo hwinfo --short --disk
-sudo hwinfo --disk --only /dev/sda</code></pre>
-<p>Check Model, Device File and Capacity together. To see which partitions belong to which drive and where they’re mounted, compare the result with lsblk -o NAME,SIZE,TYPE,MODEL,MOUNTPOINTS. A hardware RAID controller may expose only a logical disk to Linux.</p>
+<p>One camera can have separate entries for its microphone and video interface. The driver <code>snd-usb-audio</code> handles audio. Look for <code>uvcvideo</code> on a USB Video Class camera. To check whether the camera delivers pictures, follow the <a href="webcam.html">webcam troubleshooting guide</a>.</p>
+
 <h2 id="h.owmbwui1m5on_l">Check your graphics card and monitor</h2>
-<p>Graphics · Check which GPUs and drivers Linux sees, especially on laptops with two GPUs.</p>
-<pre><code>sudo hwinfo --gfxcard</code></pre>
-<p>For display information, try sudo hwinfo --monitor. If you’re looking for available resolutions, check your desktop’s Displays settings. On X11, xrandr --query lists modes for each output. On Wayland, use the desktop settings for the physical display.</p>
+<p>Does your laptop have a second graphics card? The first command lists graphics adapters and their drivers. The second asks for details about connected monitors.</p>
+<pre><code>sudo hwinfo --gfxcard
+sudo hwinfo --monitor</code></pre>
+
 <h2 id="h.k49wftte6hna_l">Check CPU and memory</h2>
-<p>Processor and memory · Get a compact overview without listing every USB or PCI device.</p>
+<p>You can combine hardware categories. To check the processor and memory without listing every peripheral, run this command.</p>
 <pre><code>sudo hwinfo --short --cpu --memory</code></pre>
+
 <h2 id="h.7u9kf9hr7sec_l">Save a report for support</h2>
+<p>If you’re asking for help with Wi-Fi, save just the network adapter details.</p>
 <pre><code>sudo hwinfo --netcard &gt; network-hardware.txt</code></pre>
-<p>This saves the network report in your current directory and replaces any file with that name. Open it in a text editor and remove MAC addresses, serial numbers and other unique identifiers before sharing. Include the model, driver and exact error message.</p>
-<p>For all options, run hwinfo --help or read the <a href="https://manpages.debian.org/trixie/hwinfo/hwinfo.8.en.html">hwinfo manual</a>. The <a href="https://github.com/openSUSE/hwinfo">openSUSE hwinfo project</a> has more examples.</p>
+<p>This creates or replaces <code>network-hardware.txt</code> in your current directory. Remove MAC addresses, serial numbers and other unique identifiers before sharing it. Include the exact error message.</p>
+
+<h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
+<p>Open a terminal and choose the commands for your Linux distribution. If you’re unsure which one you use, run <code>cat /etc/os-release</code> and look for <code>PRETTY_NAME</code>.</p>
+<h3>Ubuntu, Linux Mint and Debian</h3>
+<pre><code>sudo apt update
+sudo apt install hwinfo</code></pre>
+<h3>openSUSE</h3>
+<pre><code>sudo zypper install hwinfo</code></pre>
+<h3>Fedora</h3>
+<pre><code>sudo dnf install hwinfo</code></pre>
+<p>Check that the command works, then <a href="#h.fenk8o7lmgqg_l">try the USB stick experiment</a>.</p>
+<pre><code>hwinfo --version</code></pre>
+<p>For more options, see the <a href="https://manpages.debian.org/trixie/hwinfo/hwinfo.8.en.html">hwinfo manual</a> and the <a href="https://github.com/openSUSE/hwinfo">openSUSE hwinfo project</a>.</p>
 <small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>
