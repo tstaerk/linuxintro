@@ -57,7 +57,7 @@ try {
     for (const url of data.assets) assets.add(new URL(url).pathname);
     for (const href of data.links) {
       if (href.startsWith('#')) assert(data.ids.includes(href.slice(1)),href);
-      else if (new URL(href, base).origin === base) assert(pages.includes(href) || href==='/Babe',href);
+      else if (new URL(href, base).origin === base) assert(pages.includes(href) || data.assets.includes(new URL(href, base).href) || href==='/Babe',href);
     }
   }
   for(const path of assets) await check(path);
