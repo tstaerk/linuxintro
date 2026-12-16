@@ -10,25 +10,25 @@
 <p>Try the following experiment with a USB stick. You can follow along even if the stick works perfectly. If your terminal says <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
 
 <h3>How to identify a USB stick with hwinfo</h3>
-<p>Leave the stick unplugged for now. Open a terminal and ask hwinfo for a short list of disks. We use <code>sudo</code> because some hardware details require administrator access.</p>
-<pre><code>sudo hwinfo --short --disk</code></pre>
-<p>On a laptop with one internal drive, the list might look like this.</p>
-<pre><code>disk:
-  /dev/nvme0n1    Samsung SSD 980</code></pre>
-<p>Now insert the USB stick. Wait a few seconds, press the up arrow in the terminal to recall the last command and press Enter. Look for the new line.</p>
-<pre><code>disk:
-  /dev/nvme0n1    Samsung SSD 980
-  /dev/sda        SanDisk Ultra</code></pre>
-<p>In this example, <strong>/dev/sda is the USB stick</strong>. We know because it appeared when we plugged it in. On your computer, <code>/dev/sda</code> could be the internal drive. Always compare the two lists.</p>
+<p>With the USB stick unplugged, open a terminal and type <code>hwinfo --short --disk</code>. The green text is the prompt your terminal displays. Type only the command after the dollar sign.</p>
+<pre><code><span class="prompt">thorsten@thorsten-VirtualBox:~$</span> hwinfo --short --disk
+disk:
+  /dev/sda             VBOX HARDDISK</code></pre>
+<p>Now insert the USB stick. Wait a few seconds, press the up arrow to recall the command and press Enter. Which line is new?</p>
+<pre><code><span class="prompt">thorsten@thorsten-VirtualBox:~$</span> hwinfo --short --disk
+disk:
+  /dev/sdb             USB DISK 2.0
+  /dev/sda             VBOX HARDDISK</code></pre>
+<p>The new line tells us that <strong>/dev/sdb is the USB stick</strong>. The virtual hard disk, <code>/dev/sda</code>, was already there. Your computer may assign different names, so compare the two lists before choosing a disk.</p>
 
 <h3>Where are the files?</h3>
 <p>Linux has detected the disk. To see the partitions on it and where you can access their files, run <code>lsblk</code> with the device name you just found.</p>
-<pre><code>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS /dev/sda</code></pre>
+<pre><code>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS /dev/sdb</code></pre>
 <p>Here’s an example of a mounted USB stick.</p>
 <pre><code>NAME    SIZE TYPE MOUNTPOINTS
-sda    28.7G disk
-└─sda1 28.7G part /media/alex/TRAVEL</code></pre>
-<p>The disk is <code>sda</code>, its first partition is <code>sda1</code> and the files are in <code>/media/alex/TRAVEL</code>. If the partition’s mount point is blank, try selecting the drive in your file manager to mount it. If that fails, note the error message.</p>
+sdb    28.7G disk
+└─sdb1 28.7G part /media/thorsten/TRAVEL</code></pre>
+<p>The disk is <code>sdb</code>, its first partition is <code>sdb1</code> and the files are in <code>/media/thorsten/TRAVEL</code>. If the partition’s mount point is blank, try selecting the drive in your file manager to mount it. If that fails, note the error message.</p>
 <p>For more on the difference between disks and partitions, see <a href="block-devices.html">Linux block devices</a>.</p>
 
 <h3>What if no new disk appears?</h3>

@@ -2,3 +2,4 @@
 pre{margin:1.5rem 0;padding:clamp(16px,4vw,24px);background:#f2f2f2;color:#242424;border-radius:4px;overflow-x:auto;white-space:pre;tab-size:4;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 pre code{font:inherit}
 li p{margin:0}small{display:block;border-top:1px solid #abc;margin-top:3em;padding-top:1em}
+pre .prompt{color:#176b29;font-weight:700;user-select:none}
