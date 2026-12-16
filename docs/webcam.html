@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Linux Camera Support and Webcam Troubleshooting | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
+<title>Set up a webcam under Linux | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav><a href="home.html">Home</a><a href="webcam.html" aria-current="page">Webcam</a><a href="hwinfo.html">hwinfo</a><a href="block-devices.html">Block devices</a><a href="shell-guide.html">Shell guide</a><a href="strace.html">strace</a></nav></header>
-<main><h1 id="h.263fgeomcvjd">Webcam</h1>
-<h2 id="h.hp4enummqu9t_l">Linux camera support: Fix a webcam that won’t work</h2>
-<p>Webcam not working on Ubuntu, Linux Mint or another Linux distribution? Test video capture, check USB drivers and fix camera permissions in apps and browsers.</p>
-<p><strong><a href="https://webcam-check.lovable.app/">Test your webcam here</a></strong></p>
+<main><h1 id="h.263fgeomcvjd">Set up a webcam under Linux</h1>
+<p>Most webcams work with Linux as soon as you plug them in. <strong><a href="https://webcam-check.lovable.app/">Test yours here</a></strong>.</p>
+<p>If your webcam doesn&rsquo;t work, you&rsquo;ll find troubleshooting tips below. You&rsquo;ll also learn how to <a href="#h.82mjb1eexh9c_l">record video automatically</a>, for example to spot someone stealing a package from your doorstep.</p>
+<h2 id="h.hp4enummqu9t_l">What to try if your webcam doesn&rsquo;t work</h2>
 <p>Open the lens shutter, check the laptop’s camera key and close any video calls. Open Camera or Cheese and wave at the lens. If you see yourself move, close the preview and skip to the browser and app settings below.</p>
 <p>If the preview fails, start with lsusb to check USB detection. If Linux sees the camera, use v4l2-ctl to find its video device and test whether it delivers frames. The steps below the video explain each result.</p>
 <iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/isOfPf6UxYY" allowfullscreen></iframe>
@@ -57,6 +57,9 @@ fuser -v /dev/video2</code></pre>
 <p>Use Cheese’s photo or video mode for a quick recording. For a script, these FFmpeg examples save one JPEG or five seconds of silent video in the current directory. Use a capture device you tested above.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video2 -frames:v 1 picture.jpg
 ffmpeg -f v4l2 -i /dev/video2 -t 5 -an clip.mkv</code></pre>
+<p>To record without pressing a button, schedule a script to run the video command at a set time. Give each clip a timestamp so the next recording gets its own file.</p>
+<pre><code>ffmpeg -f v4l2 -i /dev/video2 -t 30 -an "porch-$(date +%Y%m%d-%H%M%S).mkv"</code></pre>
+<p>This records 30 seconds each time the script runs. For a doorstep camera, you could use a motion sensor to start the script when someone approaches.</p>
 <p>For a daily meter reading, use a different filename each day and check that the scheduled account has camera access. If available, use a stable path under /dev/v4l/by-id/ so a new USB device won’t change which camera you record.</p>
 <p>For more detail, see the <a href="https://docs.kernel.org/userspace-api/media/v4l/open.html">kernel guide to V4L2 devices</a>, <a href="https://manpages.debian.org/trixie/v4l-utils/v4l2-ctl.1.en.html">v4l2-ctl manual</a> and <a href="https://ffmpeg.org/ffmpeg-devices.html#video4linux2_002c-v4l2">FFmpeg capture examples</a>.</p>
 <p>Still stuck? Share your distribution, kernel version, camera ID and the first error in <a href="https://discord.gg/yhsjmGZTT">LinuxIntro’s Discord</a>. Remove serial numbers and personal details first.</p>
