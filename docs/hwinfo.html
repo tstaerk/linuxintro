@@ -11,11 +11,11 @@
 
 <h3>How to identify a USB stick with hwinfo</h3>
 <p>With the USB stick unplugged, open a terminal and type <code>hwinfo --short --disk</code>. The green text is the prompt your terminal displays. Type only the command after the dollar sign.</p>
-<pre><code><span class="prompt">thorsten@thorsten-VirtualBox:~$</span> hwinfo --short --disk
+<pre><code><span class="prompt">user@computer:~$</span> hwinfo --short --disk
 disk:
   /dev/sda             VBOX HARDDISK</code></pre>
 <p>Now insert the USB stick. Wait a few seconds, press the up arrow to recall the command and press Enter. Which line is new?</p>
-<pre><code><span class="prompt">thorsten@thorsten-VirtualBox:~$</span> hwinfo --short --disk
+<pre><code><span class="prompt">user@computer:~$</span> hwinfo --short --disk
 disk:
   /dev/sdb             USB DISK 2.0
   /dev/sda             VBOX HARDDISK</code></pre>
@@ -27,8 +27,8 @@ disk:
 <p>Here’s an example of a mounted USB stick.</p>
 <pre><code>NAME    SIZE TYPE MOUNTPOINTS
 sdb    28.7G disk
-└─sdb1 28.7G part /media/thorsten/TRAVEL</code></pre>
-<p>The disk is <code>sdb</code>, its first partition is <code>sdb1</code> and the files are in <code>/media/thorsten/TRAVEL</code>. If the partition’s mount point is blank, try selecting the drive in your file manager to mount it. If that fails, note the error message.</p>
+└─sdb1 28.7G part /media/user/TRAVEL</code></pre>
+<p>The disk is <code>sdb</code>, its first partition is <code>sdb1</code> and the files are in <code>/media/user/TRAVEL</code>. If the partition’s mount point is blank, try selecting the drive in your file manager to mount it. If that fails, note the error message.</p>
 <p>For more on the difference between disks and partitions, see <a href="block-devices.html">Linux block devices</a>.</p>
 
 <h3>What if no new disk appears?</h3>
