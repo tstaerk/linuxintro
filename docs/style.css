@@ -22,3 +22,13 @@ pre .prompt{color:#176b29;font-weight:700;user-select:none}
 .role h2 a:hover,.topics a:hover{text-decoration:underline}
 .role .topics{font-size:1rem;margin-bottom:0}
 @media(max-width:520px){header nav{width:100%;font-size:.9rem;gap:.45rem .8rem}header{gap:.65rem}.role{padding:1.15rem}}
+main iframe{max-width:352px;margin:1rem 0}
+.videos h2{font-size:1.55rem;margin:2rem 0 1rem}
+.video-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.video-list a{font-size:1rem;font-weight:600;line-height:1.35;text-decoration:none}
+.video-list a:hover{text-decoration:underline}
+.video-list span{display:grid;place-items:center;aspect-ratio:16/9;background:#102b3c center/cover;border-radius:6px;margin-bottom:.5rem}
+.video-list span::after{width:42px;height:28px;border-radius:7px;background:#141414db;content:"▶";color:white;text-align:center;line-height:28px;font-size:14px}
+.video-list a:hover span::after,.video-list a:focus-visible span::after{background:#c00}
+@media(max-width:900px){.video-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.video-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

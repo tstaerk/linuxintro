@@ -2,6 +2,7 @@ const search = document.querySelector('#search');
 const results = document.querySelector('#results');
 function filterGuides() {
   const words = search.value.toLowerCase().trim().split(/\s+/);
+  document.querySelector('.videos').hidden = Boolean(words[0]);
   const hits = new Set();
   for (const role of document.querySelectorAll('.role')) {
     const category = role.querySelector('h2').textContent.toLowerCase();
