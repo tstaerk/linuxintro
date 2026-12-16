@@ -79,6 +79,14 @@
       gap: 1rem;
     }
 
+    .site-menu,.site-menu nav,.site-menu>a { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1rem; }
+    .site-menu {width:100%; justify-content:space-between}
+    .site-menu img {width:32px}
+    .site-menu a {color:white;text-decoration:none}
+    .site-menu a:hover {text-decoration:underline}
+    .site-menu>a {font-size:1.3rem;font-weight:750}
+    .nav .nav-inner {flex-direction:column;align-items:start;padding:.75rem 0;gap:.45rem}
+    .nav {position:static}
     .brand {
       display: inline-flex;
       align-items: center;
@@ -539,10 +547,7 @@
 
   <nav class="nav" aria-label="Primary navigation">
     <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="LinuxIntro home">
-        <span class="prompt-mark">$</span>
-        <span>LinuxIntro</span>
-      </a>
+      <div class="site-menu"><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="index.html#search">Search</a></nav></div>
       <div class="nav-links">
         <a href="#basics">Basics</a>
         <a href="#open">Open</a>

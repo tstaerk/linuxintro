@@ -1,25 +1,33 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
-<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav><a href="home.html" aria-current="page">Home</a><a href="webcam.html">Webcam</a><a href="hwinfo.html">hwinfo</a><a href="block-devices.html">Block devices</a><a href="shell-guide.html">Shell guide</a><a href="strace.html">strace</a></nav></header>
-<main><h1 id="h.phhp7hz7m9su">Welcome to Linuxintro</h1>
-<h2 id="h.wq8a2xzzk98_l">How to try Linux</h2>
-<h2 id="h.z1by3yc3rb4q_l">Boot from USB</h2>
-<iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/iqSJZPvD4Z0" allowfullscreen></iframe>
-<p>How to create a USB bootdisk to boot your computer from. I really recommend this because you need to know if your hardware fits to your Linux. For example my laptop's sound card was far too new for Linux Mint and I had to use Ubuntu for daily work.</p>
-<h2 id="h.es8zhu7x9x22_l">Create a virtual machine</h2>
-<img src="virtual-machine.png" alt="Linux in a virtual machine">
-<h2 id="h.8rgnrlp0guhe_l"><a href="https://medium.com/@thorsten_28158/hey-gemini-cli-put-linux-into-a-browser-e883b5b65e02">Install Linux into a browser</a></h2>
-<img src="browser.png" alt="Linux in a browser">
-<p>Learn how to create a Linux container running in the cloud and exporting the graphical Linux desktop to a browser!</p>
-<p>Time: 30 minutes</p>
-<h2 id="h.prkpswnoy0r1_l">After installing Linux</h2>
-<h2 id="h.lymsctjzgl3_l">Connect Google Drive</h2>
-<iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/qMvw2MrQDHo" allowfullscreen></iframe>
-<p>Exchange files with Windows and other users</p>
-<h2 id="h.j9dc2tne43qe_l">Set up Screenshots</h2>
-<iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/MCUA9O8T2vs" allowfullscreen></iframe>
-<p>The print screen key should just do this</p>
-<h2 id="h.h6lxz89dw3za_l">Get productive</h2>
-<iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/PszF1gslZcc" allowfullscreen></iframe>
-<p>My favorite productivity hints</p>
+<title>Learn Linux by doing | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
+<meta name="description" content="Try Linux, set up your desktop and learn shell commands through practical examples and videos.">
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="index.html#search">Search</a></nav></header>
+
+<main class="directory">
+<h1 id="h.phhp7hz7m9su">Learn Linux by doing</h1>
+<p>Pick a task and follow along on your own computer.</p>
+<search><input type="search" id="search" aria-label="Search LinuxIntro guides" placeholder="Search guides, e.g. USB stick or Bash"><p role="status" id="results"></p></search>
+<div class="roles"><section class="role">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-12 11-5-5 12z M10 13l4-4"/></svg>
+<h2 id="h.wq8a2xzzk98_l"><a href="newcomer.html">Newcomer <span aria-hidden="true">→</span></a></h2>
+<p>Try Linux without replacing your current system.</p><ul class="topics"><li data-terms="live boot disk stick hardware compatibility mint ubuntu" id="h.z1by3yc3rb4q"><a href="newcomer.html#usb">Boot Linux from USB</a></li>
+<li data-terms="virtualbox guest vm windows" id="h.es8zhu7x9x22"><a href="newcomer.html#vm">Create a virtual machine</a></li>
+<li data-terms="cloud container desktop" id="h.8rgnrlp0guhe"><a href="newcomer.html#browser">Run Linux in a browser</a></li></ul></section>
+<section class="role">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3z M12 17v4 M7 21h10"/></svg>
+<h2 id="h.prkpswnoy0r1_l"><a href="user.html">User <span aria-hidden="true">→</span></a></h2>
+<p>Set up your devices and make everyday tasks easier.</p><ul class="topics"><li data-terms="camera video test record usb"><a href="webcam.html">Set up a webcam</a></li>
+<li data-terms="usb stick disk wifi drivers network"><a href="hwinfo.html">Identify hardware with hwinfo</a></li>
+<li data-terms="print screen capture keyboard" id="h.j9dc2tne43qe"><a href="user.html#screenshots">Take screenshots</a></li>
+<li data-terms="cloud files windows sharing" id="h.lymsctjzgl3"><a href="user.html#drive">Connect Google Drive</a></li>
+<li data-terms="shortcuts" id="h.h6lxz89dw3za"><a href="user.html#productivity">Desktop productivity tips</a></li></ul></section>
+<section class="role">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v16H2z M6 9l3 3-3 3 M12 15h5"/></svg>
+<h2><a href="administrator.html">Administrator <span aria-hidden="true">→</span></a></h2>
+<p>Work in the shell and troubleshoot Linux systems.</p><ul class="topics"><li data-terms="bash terminal command line pipes"><a href="shell-guide.html">Learn the Linux shell</a></li>
+<li data-terms="automation shell"><a href="shell-guide.html#scripting">Write a Bash script</a></li>
+<li data-terms="debug syscalls performance"><a href="strace.html">Trace a process with strace</a></li>
+<li data-terms="disks partitions storage io"><a href="block-devices.html">Understand block devices</a></li>
+<li data-terms="usb stick disk wifi drivers network"><a href="hwinfo.html">Identify hardware with hwinfo</a></li></ul></section></div>
+<script defer src="search.js"></script>
 <small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>

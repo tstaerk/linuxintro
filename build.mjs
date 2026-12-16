@@ -25,7 +25,7 @@ for (const file of readdirSync('docs', { withFileTypes: true })) {
   const html = readFileSync('docs/' + file.name, 'utf8')
     .replace('</title>', '</title>\n<link rel="canonical" href="' + origin + canonical + '">')
     .replace(/(href|src)="(?![a-z]+:|#|\/)([^"]+)"/gi, (_, attr, value) => {
-      const path = value.replace(/\.html(?=[?#]|$)/, '').replace(/^(index|home)$/, '');
+      const path = value.replace(/\.html(?=[?#]|$)/, '').replace(/^(index|home)(?=[?#]|$)/, '');
       return attr + '="/' + path + '"';
     });
   write(file.name, html);

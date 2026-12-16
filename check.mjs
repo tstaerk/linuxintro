@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
 const site = 'https://linuxintro.org';
-const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide'];
+const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide', '/newcomer', '/user', '/administrator'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const redirects = new Map(read('dist/_redirects').trim().split('\n').map(line => line.split(' ').slice(0,2)));
 async function check(path, status = 200, target) {
@@ -57,9 +57,16 @@ try {
     for (const url of data.assets) assets.add(new URL(url).pathname);
     for (const href of data.links) {
       if (href.startsWith('#')) assert(data.ids.includes(href.slice(1)),href);
-      else if (new URL(href, base).origin === base) assert(pages.includes(href) || data.assets.includes(new URL(href, base).href),href);
+      else if (new URL(href, base).origin === base) assert(pages.includes(new URL(href, base).pathname) || data.assets.includes(new URL(href, base).href),href);
     }
   }
+  await page.goto(base + '/#search');
+  await page.fill('#search','USB stick');
+  assert(await page.locator('.role a[href="/hwinfo"]:visible').count() > 0);
+  await page.fill('#search','strace');
+  assert.equal(await page.locator('.role:visible').count(),1);
+  await page.fill('#search','');
+  assert.equal(await page.locator('.role:visible').count(),3);
   for(const path of assets) await check(path);
   console.log('Passed mobile layout, links, canonicals, sitemap, robots,',assets.size,'assets and',redirects.size,'redirects');
 } finally { await browser.close(); }
