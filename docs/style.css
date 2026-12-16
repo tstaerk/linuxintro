@@ -22,7 +22,7 @@ pre .prompt{color:#176b29;font-weight:700;user-select:none}
 .role h2 a:hover,.topics a:hover{text-decoration:underline}
 .role .topics{font-size:1rem;margin-bottom:0}
 @media(max-width:520px){header nav{width:100%;font-size:.9rem;gap:.45rem .8rem}header{gap:.65rem}.role{padding:1.15rem}}
-main iframe{max-width:352px;margin:1rem 0}
+main iframe,.newcomer img{max-width:352px;margin:1rem 0}
 .videos h2{font-size:1.55rem;margin:2rem 0 1rem}
 .video-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
 .video-list a{font-size:1rem;font-weight:600;line-height:1.35;text-decoration:none}
