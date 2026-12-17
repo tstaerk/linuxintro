@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create a virtual machine | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
+<meta name="description" content="Run Linux in a window alongside your usual applications.">
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="index.html#search">Search</a></nav></header>
+<main class="tutorial"><a href="newcomer.html">← Newcomer guides</a>
+<h1>Create a virtual machine</h1>
+<p>A virtual machine gives Linux its own screen and disk inside a window. You can keep your browser open on your usual desktop while you try commands in Linux.</p>
+<img src="virtual-machine.png" alt="Linux in a virtual machine">
+<h2>Start a live Ubuntu session in VirtualBox</h2>
+<ol><li>Install <a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox</a> for your computer and download an <a href="https://ubuntu.com/download/desktop">Ubuntu Desktop ISO</a> compatible with your processor.</li>
+<li>Choose <strong>New</strong> in VirtualBox. Name the machine “Ubuntu practice” and select the ISO image. Skip unattended installation so you can choose the live session yourself.</li>
+<li>Choose memory and CPU settings that leave enough resources for your usual desktop. On a computer with 16 GB of RAM, for example, try 6 GB and two virtual CPUs. Create a new virtual disk using the suggested size.</li>
+<li>Finish the wizard, select the machine and click <strong>Start</strong>. Choose <strong>Try Ubuntu</strong> when asked.</li></ol>
+<h2>Check where you are</h2>
+<p>Open Terminal inside Ubuntu and run the following command.</p>
+<pre><code>cat /etc/os-release</code></pre>
+<p>Look for <code>PRETTY_NAME</code>. It identifies the system running inside the window. Shut down Ubuntu from its system menu when finished. To keep applications and settings between sessions, install Ubuntu on the new virtual disk.</p>
+<h2>Related guides</h2>
+<ul><li><a href="boot-from-usb.html">Boot Linux from USB</a></li><li><a href="linux-in-browser.html">Run Linux in a browser</a></li><li><a href="shell-guide.html">Learn the Linux shell</a></li></ul>
+<small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>
