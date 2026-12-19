@@ -42,3 +42,6 @@ main iframe,.tutorial img{max-width:352px;margin:1rem 0}
 .tutorial h1{margin-top:.45em}
 .tutorial li{margin:.65em 0}
 kbd{font:inherit;font-size:.9em;background:#f2f5f7;border:1px solid #c8d3db;border-radius:.3em;padding:.05em .35em}
+.screenshot-keys{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(.9rem,2vw,1.05rem)}
+.screenshot-keys th,.screenshot-keys td{width:50%;padding:.65rem .25rem;border-bottom:1px solid #d5e0e6}
+.screenshot-keys kbd{font-family:ui-monospace,Consolas,monospace;overflow-wrap:normal}
