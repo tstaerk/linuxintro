@@ -70,11 +70,16 @@ try {
   }
   await page.goto(base + '/#search');
   await page.fill('#search','USB stick');
-  assert(await page.locator('.role a[href="/hwinfo"]:visible').count() > 0);
+  assert(await page.locator('.role a[href^="/hwinfo"]:visible').count() > 0);
   await page.fill('#search','strace');
   assert.equal(await page.locator('.role:visible').count(),1);
   await page.fill('#search','');
-  assert.equal(await page.locator('.role:visible').count(),3);
+  assert.equal(await page.locator('.role:visible').count(),4);
+  assert.equal(await page.locator('.role .video-list a:visible').count(),4);
+  for (const href of await page.locator('.role .topics a').evaluateAll(nodes=>nodes.map(a=>a.href))) {
+    const url = new URL(href);
+    if (url.hash) assert(read('dist'+url.pathname+'.html').includes('id="'+url.hash.slice(1)+'"'),href);
+  }
   for(const path of assets) await check(path);
   console.log('Passed mobile layout, links, canonicals, sitemap, robots,',assets.size,'assets and',redirects.size,'redirects');
 } finally { await browser.close(); }

@@ -1,43 +1,53 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn Linux by doing | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
 <meta name="description" content="Try Linux, set up your desktop and learn shell commands through practical examples and videos.">
-<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="index.html#search">Search</a></nav></header>
-
-<main class="directory">
-<h1 id="h.phhp7hz7m9su">Learn Linux by doing</h1>
-<p>Pick a task and follow along on your own computer.</p>
-<search><input type="search" id="search" aria-label="Search LinuxIntro guides" placeholder="Search guides, e.g. USB stick or Bash"><p role="status" id="results"></p></search>
-<div class="roles"><section class="role">
-<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-12 11-5-5 12z M10 13l4-4"/></svg>
-<h2 id="h.wq8a2xzzk98_l"><a href="newcomer.html">Newcomer <span aria-hidden="true">→</span></a></h2>
-<p>Try Linux without replacing your current system.</p><ul class="topics"><li data-terms="live boot disk stick hardware compatibility mint ubuntu" id="h.z1by3yc3rb4q"><a href="boot-from-usb.html">Boot Linux from USB</a></li>
-<li data-terms="virtualbox guest vm windows" id="h.es8zhu7x9x22"><a href="virtual-machine.html">Create a virtual machine</a></li>
-<li data-terms="cloud container desktop" id="h.8rgnrlp0guhe"><a href="linux-in-browser.html">Run Linux in a browser</a></li></ul></section>
-<section class="role">
-<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3z M12 17v4 M7 21h10"/></svg>
-<h2 id="h.prkpswnoy0r1_l"><a href="user.html">User <span aria-hidden="true">→</span></a></h2>
-<p>Set up your devices and make everyday tasks easier.</p><ul class="topics"><li data-terms="camera video test record usb"><a href="webcam.html">Set up a webcam</a></li>
-<li data-terms="usb stick disk wifi drivers network"><a href="hwinfo.html">Identify hardware with hwinfo</a></li>
-<li data-terms="print screen capture keyboard" id="h.j9dc2tne43qe"><a href="screenshots.html">Take screenshots</a></li>
-<li data-terms="cloud files windows sharing" id="h.lymsctjzgl3"><a href="google-drive.html">Connect Google Drive</a></li>
-<li data-terms="shortcuts" id="h.h6lxz89dw3za"><a href="productivity.html">Desktop productivity tips</a></li></ul></section>
-<section class="role">
-<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v16H2z M6 9l3 3-3 3 M12 15h5"/></svg>
-<h2><a href="administrator.html">Administrator <span aria-hidden="true">→</span></a></h2>
-<p>Work in the shell and troubleshoot Linux systems.</p><ul class="topics"><li data-terms="bash terminal command line pipes"><a href="shell-guide.html">Learn the Linux shell</a></li>
-<li data-terms="automation shell"><a href="shell-guide.html#scripting">Write a Bash script</a></li>
-<li data-terms="debug syscalls performance"><a href="strace.html">Trace a process with strace</a></li>
-<li data-terms="disks partitions storage io"><a href="block-devices.html">Understand block devices</a></li>
-<li data-terms="usb stick disk wifi drivers network"><a href="hwinfo.html">Identify hardware with hwinfo</a></li></ul></section></div>
-<section class="videos" aria-labelledby="video-title">
-<h2 id="video-title">Watch on YouTube</h2>
-<div class="video-list">
-<a href="https://www.youtube.com/watch?v=iqSJZPvD4Z0"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/iqSJZPvD4Z0/hqdefault.jpg)"></span>Boot Linux from USB</a>
-<a href="https://www.youtube.com/watch?v=isOfPf6UxYY"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/isOfPf6UxYY/hqdefault.jpg)"></span>Set up a webcam</a>
-<a href="https://www.youtube.com/watch?v=MCUA9O8T2vs"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/MCUA9O8T2vs/hqdefault.jpg)"></span>Take screenshots</a>
-<a href="https://www.youtube.com/watch?v=qMvw2MrQDHo"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/qMvw2MrQDHo/hqdefault.jpg)"></span>Connect Google Drive</a>
-<a href="https://www.youtube.com/watch?v=PszF1gslZcc"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/PszF1gslZcc/hqdefault.jpg)"></span>Desktop productivity tips</a>
-</div>
-</section>
+<style>
+header{padding:1rem 4%}header nav{margin-right:auto}
+#search{width:min(100%,260px);font-size:16px;background:white;padding:.5rem .85rem}
+main{width:92%;max-width:1550px;margin:2.5rem auto}
+h1{font-size:clamp(1.9rem,3vw,2.7rem);border:0;padding:0}
+.roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,257px),1fr));gap:2rem;margin:2rem 0 3rem}
+.roles .role{border:0;background:none;padding:0}
+.role:nth-child(4){--accent:#a34a15}
+.role svg{width:26px;height:26px;float:left;margin-right:10px}
+.role h2{border-bottom:2px solid var(--accent);padding-bottom:10px;font-size:1.35rem;margin:0}
+.role .topics{list-style:square;padding-left:1.2em;margin-top:.7rem}
+.role li::marker{color:var(--accent)}
+.role .topics a{display:inline-block;color:#006d71;font-weight:450;border:0;padding:.24em 0}
+.role .topics a:hover{text-decoration:underline}
+.role .video-list{grid-template-columns:1fr;max-width:270px;margin:1.15rem 0 0}.role .video-list a{color:var(--accent);font-size:.95rem}.role .video-list[hidden]{display:none}
+small{margin-top:2rem}
+@media(max-width:850px){header nav{display:none}header{gap:.7rem}main{margin-top:1.5rem}}
+.role .video-list{max-width:100%;margin-top:1rem}.role .video-list a{max-width:315px} @media(min-width:1200px){.role .topics{min-height:180px}}</style>
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="shell-guide.html#scripting">Programmer</a></nav><input id="search" type="search" placeholder="Search guides" aria-label="Search guides"></header>
+<main><h1 id="h.phhp7hz7m9su">What do you want to learn today?</h1><p id="results" role="status"></p><div class="roles">
+<section class="role"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l5-12 11-5-5 12z M10 13l4-4"/></svg><h2 id="h.wq8a2xzzk98_l"><a href="newcomer.html">Newcomer</a></h2><ul class="topics">
+<li data-terms="boot-from-usb" id="h.z1by3yc3rb4q"><a href="boot-from-usb.html">Boot Linux from USB</a></li>
+<li data-terms="virtual-machine virtualbox vm" id="h.es8zhu7x9x22"><a href="virtual-machine.html">Create a virtual machine</a></li>
+<li data-terms="linux-in-browser" id="h.8rgnrlp0guhe"><a href="linux-in-browser.html">Run Linux in a browser</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#open">Open a terminal</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#commands">Try your first commands</a></li></ul>
+<div class="video-list"><a href="https://www.youtube.com/watch?v=iqSJZPvD4Z0"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/iqSJZPvD4Z0/hqdefault.jpg)"></span>Boot Linux from USB</a></div></section>
+<section class="role"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H3z M12 17v4 M7 21h10"/></svg><h2 id="h.prkpswnoy0r1_l"><a href="user.html">User</a></h2><ul class="topics">
+<li data-terms="webcam camera video test"><a href="webcam.html">Set up a webcam</a></li>
+<li data-terms="screenshots print screen capture" id="h.j9dc2tne43qe"><a href="screenshots.html">Take screenshots</a></li>
+<li data-terms="google-drive" id="h.lymsctjzgl3"><a href="google-drive.html">Connect Google Drive</a></li>
+<li data-terms="productivity" id="h.h6lxz89dw3za"><a href="productivity.html">Desktop productivity tips</a></li>
+<li data-terms="hwinfo hardware usb stick disk"><a href="hwinfo.html#h.fenk8o7lmgqg_l">Find a USB stick</a></li></ul>
+<div class="video-list"><a href="https://www.youtube.com/watch?v=qMvw2MrQDHo"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/qMvw2MrQDHo/hqdefault.jpg)"></span>Connect to Google Drive</a></div></section>
+<section class="role"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v16H2z M6 9l3 3-3 3 M12 15h5"/></svg><h2><a href="administrator.html">Administrator</a></h2><ul class="topics">
+<li data-terms="hwinfo"><a href="hwinfo.html">Identify hardware with hwinfo</a></li>
+<li data-terms="strace"><a href="strace.html">Trace a process with strace</a></li>
+<li data-terms="block-devices"><a href="block-devices.html">Understand block devices</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html">Learn the Linux shell</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#cheatsheet">Shell cheat sheet</a></li></ul>
+<div class="video-list"><a href="https://youtube.com/live/8b-QwVhh9l0"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/8b-QwVhh9l0/hqdefault.jpg)"></span>CloudStation</a></div></section>
+<section class="role"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 3l-4 18"/></svg><h2><a href="shell-guide.html#scripting">Programmer</a></h2><ul class="topics">
+<li data-terms="shell-guide"><a href="shell-guide.html#scripting">Write a Bash script</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#lesson-4">Variables and input</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#lesson-8">Conditions</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#lesson-11">Loops</a></li>
+<li data-terms="shell-guide"><a href="shell-guide.html#lesson-14">Functions</a></li></ul>
+<div class="video-list"><a href="https://www.youtube.com/watch?v=74UNQUiyTUs"><span aria-hidden="true" style="background-image:url(https://i.ytimg.com/vi/74UNQUiyTUs/hqdefault.jpg)"></span>20 years of Linux experience in 10 minutes</a></div></section></div>
 <script defer src="search.js"></script>
-<small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/yhsjmGZTT"> Discord Server</a> </small></main></html>
+<small id="h.oqfa5p404wtw">Have questions or need help starting with Linux? Join the discussion and leave a comment on our<a href="https://discord.gg/ZzxHASdBM5"> Discord Server</a> </small></main></html>
