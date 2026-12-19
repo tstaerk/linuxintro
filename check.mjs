@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
-const site = 'https://linuxintro.org';
+const site = 'https://www.linuxintro.org';
 const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide', '/newcomer', '/user', '/administrator',
   '/boot-from-usb', '/virtual-machine', '/linux-in-browser', '/screenshots', '/google-drive', '/productivity'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');

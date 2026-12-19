@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 
-const origin = 'https://linuxintro.org';
+const origin = 'https://www.linuxintro.org';
 const routes = [];
 mkdirSync('dist', { recursive: true });
 const write = (name, data) => writeFileSync('dist/' + name, data);
