@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try Linux | LinuxIntro</title>
+<meta name="description" content="Compare eight ways to try Linux, test your laptop with a live USB stick, explore a simulated desktop and take the Linux quiz.">
+<link rel="icon" href="logo.png"><script defer src="analytics.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f40;font:18px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}header,nav,header>a{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header{background:#102b3c;padding:1rem 5%;justify-content:space-between}header a{color:white;text-decoration:none}header>a{font-size:1.35rem;font-weight:750;gap:.45em}header img{width:36px}nav{font-size:1rem;gap:.5em 1.3em}nav a:hover,[aria-current]{color:#83e5cd;text-decoration:underline;text-underline-offset:6px}main{width:min(90%,820px);margin:3rem auto}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.025em;margin:1.6em 0 .6em}h1{font-size:clamp(2rem,5vw,3.3rem);margin-top:0;border-bottom:4px solid #229985;padding-bottom:.5em}a{color:#006d71}iframe,main img{display:block;width:100%;border:0;border-radius:8px;margin:1.2rem auto}iframe{aspect-ratio:16/9;background:#102b3c}
+
+html{scroll-padding-top:20px}main{width:min(92%,1060px);margin:2.5rem auto 5rem}
+.copy{width:100%}h1{border:none;padding:0;margin:0 0 .25em}h2{font-size:1.55rem}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:32px;border-bottom:3px solid #229985;padding-bottom:24px}
+.intro p{max-width:680px;margin:.6em 0}.intro svg{width:26%;max-width:240px;flex-shrink:0}
+.jump{display:flex;gap:1.3em;flex-wrap:wrap;font-weight:650;font-size:16px;margin-top:1.1em}
+table{width:100%;border-spacing:0;font-size:16px;line-height:1.4;border:1px solid #d5e4e6;border-radius:10px;overflow:hidden}
+td,th{padding:13px 15px;text-align:left}thead{background:#12384b;color:white}thead th{font-weight:550}
+tbody tr:nth-child(even){background:#f4f8fa}tbody tr:first-child{background:#e2f6ef}
+tbody th{width:33%}tbody a{text-underline-offset:3px}td{font-variant-numeric:tabular-nums}
+.yes{color:#006d59;font-weight:650}.note{font-size:15px;color:#425969}
+.copy h2{margin-top:1.65em}.copy p{margin:.75em 0}.copy li{margin:.2em 0}
+.tip{border-left:4px solid #229985;background:#eff9f6;padding:14px 20px}
+form{background:#f1f7f8;border-radius:14px;padding:clamp(16px,4vw,36px)}form h2{margin:0!important}
+fieldset{margin:24px 0;padding:0 0 20px;border:0;border-bottom:1px solid #cadcde;min-width:0}
+legend{font-weight:680;line-height:1.45;margin-bottom:10px}label{display:flex;gap:10px;padding:7px 12px;background:white;border:1px solid #d8e6e9;border-radius:7px;margin:6px 0;cursor:pointer;font-size:16px}
+label:has(:checked){background:#def4ed;border-color:#148572}input{accent-color:#006d71;flex-shrink:0}
+button{background:#006d71;color:white;border:0;border-radius:7px;padding:12px 18px;font:600 16px system-ui;cursor:pointer}
+button[type=reset]{background:none;color:#006d71}output{display:block;font-weight:bold;margin-top:12px}
+.feedback{font-size:16px}#quiz{margin-top:3em}
+@media(max-width:740px){.intro svg,thead{display:none}main{margin-top:1.5em}body{font-size:17px}
+table,tbody,tr,th,td{display:block}tr{padding:12px 16px}tbody th{width:auto;padding:2px 0 6px;font-size:18px}
+td{display:flex;justify-content:space-between;gap:8px;padding:3px 0;text-align:right}td:before{content:attr(data-key);color:#43586a;font-weight:400;text-align:left}.jump{gap:10px 20px}}
+</style>
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a><nav aria-label="Main"><a aria-current="page" href="newcomer.html">Newcomer</a><a href="user.html">User</a><a href="administrator.html">Administrator</a><a href="shell-guide.html#scripting">Programmer</a><a href="index.html#search">Search</a></nav></header>
+<main>
+<div class="intro"><div><h1>Try Linux</h1>
+<p>So you want to try Linux? Great! But how?</p>
+<p>Do you need a second computer? Do you have to uninstall Windows? What if you don’t like Linux?</p>
+<p>You can try Linux on the computer you already have. With a USB stick, you can even test your sound card, webcam and Wi-Fi before installing anything.</p>
+<div class="jump"><a href="#compare">Compare options ↓</a><a href="#hardware">Test your hardware ↓</a><a href="#quiz">Take the Linux quiz ↓</a></div></div>
+<svg viewBox="0 0 250 200" aria-hidden="true"><circle cx="124" cy="99" r="96" fill="#eeeaff"/><rect x="22" y="33" width="202" height="132" rx="10" fill="#191735"/><rect x="30" y="42" width="186" height="112" rx="4" fill="#242051"/><path d="M7 161H239Q239 173 224 173H22Q7 173 7 161" fill="#68688e"/><path d="M96 161h54l-5 5h-44" fill="#e2e0fa"/><g font-family="monospace" font-size="20" font-weight="bold"><text x="44" y="83" fill="#c3b4ff">$ uname -s</text><text x="44" y="111" fill="white">Linux</text></g><g transform="translate(145 143) rotate(-23)"><rect x="57" y="6" width="32" height="24" fill="#d7d9ec" stroke="#727398"/><path d="M75 11h7v5h-7zm0 10h7v5h-7z" fill="#323157"/><rect width="63" height="36" rx="9" fill="#7541dc"/><circle cx="13" cy="18" r="4" fill="#d6faf0"/><path d="M25 18h25m-19 0 6-7h6m-5 7 5 7h5" stroke="white" stroke-width="2" fill="none"/></g></svg></div>
+<style>
+#desk{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#153049,#12757e 65%,#63ceb2);height:clamp(390px,44vw,510px);color:white;font:15px/1.45 system-ui;box-shadow:0 6px 22px #102b3c23}
+#desk{background:#153049 url(cloudstation-background.png) center center/cover no-repeat}
+#desk button{font:inherit;background:transparent;color:inherit;padding:7px 10px;border-radius:5px;text-align:left}
+#desk button:hover,#desk button:focus-visible{background:#88c9c84a}
+#desk .icons{display:grid;width:90px;padding:12px 4px;gap:8px}
+#desk .icons button{text-align:center;text-shadow:0 1px 3px #102b3c;font-size:14px}
+#desk b{display:inline-block;width:28px;text-align:center;font-size:19px}
+#desk .icons b{display:block;width:auto;font-size:32px}
+#panel{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;background:#122536f5;padding:3px 6px;gap:4px}
+#panel time{margin-left:auto;padding-right:8px}
+#desk #start{background:#156f69;font-weight:600}
+#apps{position:absolute;bottom:49px;left:6px;border-radius:9px;background:#152e41;padding:9px;width:210px;box-shadow:0 6px 24px #102b3c66}
+#apps button{display:block;width:100%}
+#win{position:absolute;left:21%;top:10%;width:61%;height:70%;border-radius:9px;overflow:hidden;color:#192f40;background:white;box-shadow:0 14px 42px #08203366;display:flex;flex-direction:column}
+#desk [hidden]{display:none}
+#bar{display:flex;align-items:center;justify-content:space-between;background:#eff3f5;border-bottom:1px solid #d6dfe4;padding-left:14px;cursor:move;touch-action:none;user-select:none}
+#bar button{font-size:18px}
+#pane{padding:18px;overflow:auto;flex:1}
+#pane p{margin:0 0 12px}
+#desk #pane button{border:1px solid #c8dce2;margin:4px}
+#pane textarea{width:100%;height:97%;border:0;resize:none;font:16px/1.55 system-ui}
+#pane.term{background:#172333;color:#f1f6fc;font:15px/1.6 monospace;white-space:pre-wrap}
+#pane input{background:none;color:white;font:inherit;border:0;outline:0;flex:1 1 0;width:0;min-width:0;padding:0}
+#pane label{margin:0;padding:0;background:none;border:0;color:#91e7ad;font:inherit;white-space:nowrap;gap:1ch;flex-wrap:wrap}
+#pane label:has(input:only-child) input{min-width:min(8ch,100%)}
+@media(max-width:650px){#win{left:3%;width:94%;top:5%;height:78%}#pane{padding:12px}#panel{gap:0}#desk #panel button{padding:7px}#desk .icons{gap:0}}
+</style>
+<h2 id="desktop">Try a Linux desktop right here</h2>
+<p>Open <strong>Home</strong>, find <strong>Documents</strong> and edit <strong>Welcome.txt</strong>. Use the menu in the bottom left to explore other apps. This is a simulation. Your changes last until you reload the page.</p>
+<div id="desk" aria-label="Simulated Linux desktop" role="region">
+
+<div class="icons"></div>
+<section id="win" hidden><div id="bar"><strong id="caption"></strong><div><button aria-label="Minimize" id="mini">−</button><button aria-label="Close window" id="closeWin">×</button></div></div><div id="pane"></div></section>
+<div id="panel"><button id="start" aria-expanded="false" aria-controls="apps">☰ Menu</button><time></time></div>
+<div id="apps" hidden></div></div>
+<script>
+(()=>{
+const $=s=>document.querySelector('#desk '+s),desk=document.querySelector('#desk'),win=$('#win'),pane=$('#pane'),bar=$('#bar'),menu=$('#apps'),start=$('#start');
+let note='Welcome to Linux!\n\nReplace this text with your own note. Open Home → Documents → Welcome.txt to read it again.',drag;
+function toggle(open){menu.hidden=!open;start.setAttribute('aria-expanded',String(open))}
+start.onclick=()=>toggle(menu.hidden);
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==start)toggle(false)});
+desk.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!menu.hidden)toggle(false);else win.hidden=true;start.focus()}});
+$('#mini').onclick=$('#closeWin').onclick=()=>{win.hidden=true;start.focus()};
+function show(title){
+ toggle(false);win.hidden=false;pane.className='';pane.replaceChildren();$('#caption').textContent=title;
+ if(title==='Home'||title==='Documents'){
+ pane.innerHTML=title==='Home'?'<p>/home/user</p><button>📁 Documents</button>':'<p>/home/user/Documents</p><button>↑ Home</button><button>📄 Welcome.txt</button>';
+ pane.querySelector('button').onclick=()=>show(title==='Home'?'Documents':'Home');
+ if(title==='Documents')pane.lastChild.onclick=()=>show('Text Editor');
+ pane.querySelector('button').focus();
+ }else if(title==='Text Editor'){
+ $('#caption').textContent='Welcome.txt · Text Editor';
+ const t=document.createElement('textarea');t.setAttribute('aria-label','Welcome.txt');t.value=note;t.oninput=()=>note=t.value;pane.append(t);t.focus();
+ }else{
+ pane.className='term';pane.innerHTML='<div>Try help, ls or uname -s.\n</div><label>user@computer:~$ <input aria-label="Terminal command" autocomplete="off" spellcheck="false" autocapitalize="off"></label>';
+ const input=pane.querySelector('input'),log=pane.firstChild;
+ input.onkeydown=e=>{if(e.key!=='Enter')return;
+ const cmd=input.value.trim();input.value='';
+ const commands=new Map([['help','ls   pwd   whoami   uname -s   cat Documents/Welcome.txt   clear'],['ls','Documents'],['pwd','/home/user'],['whoami','user'],['uname -s','Linux'],['cat Documents/Welcome.txt',note]]);
+ log.textContent=cmd==='clear'?'':log.textContent+'user@computer:~$ '+cmd+'\n'+(commands.get(cmd)??'Try help for simulated commands.')+'\n';pane.scrollTop=pane.scrollHeight};
+ input.focus();
+ }
+}
+for(const [icon,name] of [['📁','Home'],['📝','Text Editor'],['❯_','Terminal']]){
+ for(const parent of [$('.icons'),menu,$('#panel')]){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.innerHTML='<b aria-hidden="true">'+icon+'</b>'+(parent.id==='panel'?'':name);b.onclick=()=>show(name);parent.insertBefore(b,parent.querySelector('time'));
+ }}
+bar.onpointerdown=e=>{if(e.target.closest('button'))return;bar.setPointerCapture(e.pointerId);drag=[e.clientX-win.offsetLeft,e.clientY-win.offsetTop]};
+bar.onpointermove=e=>{if(!drag)return;win.style.left=Math.max(0,Math.min(desk.clientWidth-win.offsetWidth,e.clientX-drag[0]))+'px';win.style.top=Math.max(0,Math.min(desk.clientHeight-win.offsetHeight-48,e.clientY-drag[1]))+'px'};
+bar.onlostpointercapture=()=>drag=null;
+function clock(){$('time').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}clock();setInterval(clock,10000);
+})();
+</script>
+<h2 id="compare">How can I try Linux?</h2>
+<table><thead><tr><th>Method</th><th>Test local hardware</th><th>Keep Windows</th><th>Keep changes</th><th>Cost</th></tr></thead><tbody id="options"></tbody></table>
+<p class="note">Free assumes you already have the hardware. For cloud services, check storage charges as well as running costs.</p>
+<div class="copy">
+<h2 id="hardware">Does Linux support my computer?</h2>
+<p>When I bought a new laptop, its sound card was too new for the version of Linux Mint I tried. Ubuntu supported it.</p>
+<p>How did I find out? I booted Linux from a USB stick.</p>
+<p>Try these checks on your own computer while Linux is running.</p>
+<ul><li>Connect to Wi-Fi and play a song through the built-in speakers.</li><li>Plug in headphones. Does the sound switch over?</li><li>Record your voice and <a href="webcam.html">test your webcam</a>.</li><li>Connect an external monitor.</li><li>Put your laptop to sleep, wake it up and try Wi-Fi again.</li></ul>
+<p>A remote desktop can play music through your browser even if Linux has no driver for your laptop’s sound card. To test that driver, Linux needs to run directly on your laptop.</p>
+<h2 id="live">Boot Linux from a USB stick</h2>
+<p class="tip"><strong>My recommendation for beginners.</strong> Start with a live USB stick. You can try the whole desktop and keep Windows on your computer.</p>
+<p>Write a Linux image to a spare USB stick. This erases the stick, so copy anything you want to keep first. Restart your computer, select the stick in the boot menu and choose <strong>Try Ubuntu</strong>.</p>
+<p>Browse the web, watch a video or write a document. When you’re done, shut down, remove the stick and start the computer again. You’re back in Windows.</p>
+<a href="boot-from-usb.html">Learn how to boot Linux from USB →</a>
+<h2 id="portable">Install Linux on a USB stick</h2>
+<p>Imagine spending an hour setting up your desktop, only to find your changes gone the next time you boot. That’s normal for a standard live session.</p>
+<p>For a portable computer in your pocket, boot the installer from one USB stick and install Linux on a second USB drive. Your apps, documents and settings stay on that drive. Check the target drive and bootloader location carefully so you leave the internal disk alone.</p>
+<h2 id="dual">Install Linux alongside Windows</h2>
+<p>With <strong>dual boot</strong>, you choose an operating system each time you start the computer. Use Linux for everyday work and restart into Windows for a particular game or application.</p>
+<p>Back up your files before changing partitions. If Windows uses disk encryption, save your recovery key. Choose the installer’s “Install alongside” option if available. If you don’t see it, stop and check why before continuing.</p>
+<h2 id="only">Replace Windows with Linux</h2>
+<p>Happy with your hardware and applications? You can give Linux the whole disk. The installer’s “Erase disk and install” option removes Windows and all files on the selected disk. Check your backup before you proceed.</p>
+<h2 id="vm">Create a virtual machine</h2>
+<p>Imagine running a computer inside your computer. With VirtualBox, Linux runs in a window on your Windows desktop. You can install software, experiment and start over without reinstalling Windows.</p>
+<p>Linux mostly sees virtual devices, so a working virtual sound card tells you little about your physical one.</p>
+<a href="virtual-machine.html">Create your first virtual machine →</a>
+<h2 id="browser">Run Linux in your browser</h2>
+<p>Want to try Linux right now? <a href="linux-in-browser.html">Open a Linux terminal in your browser</a>. Type <code>uname -s</code> and press Enter. When you see <code>Linux</code>, you’ve run your first Linux command.</p>
+<h2 id="server">Rent a Linux server</h2>
+<p>Want to host a website that stays online when you shut down your laptop? Rent a small Linux server and connect to it over the Internet using SSH. It’s a practical way to learn server administration.</p>
+<h2 id="cloud">CloudStation</h2>
+<p>What if you want an entire Linux desktop on the Internet? With CloudStation, you can use graphical applications from different computers through your browser. Save your work to persistent storage before deleting a cloud container.</p>
+<a href="https://youtube.com/live/8b-QwVhh9l0">Watch the CloudStation tutorial →</a>
+<form id="quiz"><h2>Linux quiz</h2><p>Try all five questions, then check your answers.</p>
+<div id="questions"></div><button>Check my answers</button><button type="reset">Try again</button><output aria-live="polite"></output></form>
+<small><a href="#compare">Back to the comparison ↑</a> · <a href="https://discord.gg/ZzxHASdBM5">Ask a question on Discord</a></small>
+</div></main>
+<script>
+const methods=[
+['live','Boot from a live USB stick','Yes','Yes','Usually no','Free'],
+['portable','Install Linux on a USB stick','Yes','Yes','Yes','Free'],
+['dual','Dual boot with Windows','Yes','Yes','Yes','Free'],
+['only','Replace Windows with Linux','Yes','No','Yes','Free'],
+['vm','Create a virtual machine','Limited','Yes','Yes','Free'],
+['browser','Run Linux in your browser','No','Yes','Usually no','Free'],
+['server','Rent a Linux server','No','Yes','Yes','Hourly or monthly'],
+['cloud','CloudStation','No','Yes','Configurable','Usage-based']];
+const headings=Array.from(document.querySelectorAll('thead th'),th=>th.textContent);
+for(const [id,title,...values] of methods){
+ const row=document.querySelector('#options').insertRow();
+ row.innerHTML='<th scope="row"><a href="#'+id+'">'+title+'</a></th>';
+ values.forEach((v,i)=>{const cell=row.insertCell();cell.dataset.key=headings[i+1];cell.textContent=v;if(v==='Yes'){cell.className='yes';cell.textContent='✓ Yes'}});
+}
+const quiz=document.querySelector('form');
+const items=[
+['Can you try Linux without installing it?',['Yes','No'],[0],'A live USB stick or browser emulator lets you try Linux without installing it.'],
+['How can you check whether Linux supports your laptop’s sound card?',['Rent a Linux server','Boot Linux from a USB stick','Run Linux in a virtual machine'],[1],'A live USB session runs directly on your laptop and uses its sound hardware.'],
+['What is dual boot?',['Running two operating systems simultaneously','Choosing between two operating systems at startup','Starting your computer twice'],[1],'You choose which operating system to start each time you boot.'],
+['How can you practise administration while keeping Windows? Choose all that apply.',['Rent a Linux server','Create a virtual machine','Replace Windows with Linux'],[0,1],'Both a rented server and a virtual machine leave your Windows installation in place.'],
+['How can you carry your Linux installation, apps and files in your pocket?',['Install Linux on a USB drive','Configure dual boot','Rent a Linux server'],[0],'A full USB installation keeps your applications and files on the portable drive.']];
+items.forEach(([q,options,answers],i)=>{
+ const field=document.createElement('fieldset');
+ field.innerHTML='<legend>'+(i+1)+'. '+q+'</legend>'+options.map((v,j)=>'<label><input type="'+(answers.length>1?'checkbox':'radio')+'" name="q'+i+'" value="'+j+'">'+v+'</label>').join('')+'<div class="feedback"></div>';
+ document.querySelector('#questions').append(field);
+});
+const score=quiz.querySelector('output');
+quiz.oninput=quiz.onreset=()=>{score.textContent='';quiz.querySelectorAll('.feedback').forEach(el=>el.textContent='')};
+quiz.onsubmit=e=>{
+ e.preventDefault();let total=0;
+ quiz.querySelectorAll('fieldset').forEach((field,i)=>{
+ const values=Array.from(field.querySelectorAll(':checked'),el=>+el.value);
+ const ok=values.join()===items[i][2].join();total+=Number(ok);
+ const feedback=field.querySelector('.feedback');
+ feedback.textContent=(ok?'Correct! ':values.length?'Not quite. ':'Unanswered. ')+items[i][3];
+ feedback.style.color=ok?'#006d59':'#934016';
+ });
+ score.textContent=total+' out of 5 correct'+(total===5?' — well done!':'. Review the explanations above.');
+};
+</script></html>

@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
 const site = 'https://www.linuxintro.org';
 const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide', '/newcomer', '/user', '/administrator',
-  '/boot-from-usb', '/virtual-machine', '/linux-in-browser', '/screenshots', '/google-drive', '/productivity'];
+  '/try-linux', '/boot-from-usb', '/virtual-machine', '/linux-in-browser', '/screenshots', '/google-drive', '/productivity'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const redirects = new Map(read('dist/_redirects').trim().split('\n').map(line => line.split(' ').slice(0,2)));
 async function check(path, status = 200, target) {
@@ -68,6 +68,20 @@ try {
     await page.goto(base + bookmark, {waitUntil:'commit'});
     await page.waitForURL(base + target);
   }
+  await page.goto(base + '/try-linux');
+  assert.equal(await page.locator('#options tr').count(),8);
+  await check('/cloudstation-background.png');
+  await page.click('#start');
+  await page.click('#apps [aria-label="Terminal"]');
+  await page.fill('#pane input','uname -s');
+  await page.press('#pane input','Enter');
+  assert.match(await page.innerText('#pane'),/\nLinux\n/);
+  assert(await page.locator('#pane').evaluate(el=>el.scrollWidth===el.clientWidth));
+  for (const [q,v] of [[0,0],[1,1],[2,1],[3,0],[3,1],[4,0]]) {
+    await page.check('input[name=q'+q+'][value="'+v+'"]');
+  }
+  await page.click('#quiz button:first-of-type');
+  assert.match(await page.innerText('#quiz output'),/^5 out of 5/);
   await page.goto(base + '/#search');
   await page.fill('#search','USB stick');
   assert(await page.locator('.role a[href^="/hwinfo"]:visible').count() > 0);
