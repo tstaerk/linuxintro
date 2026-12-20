@@ -69,7 +69,7 @@ try {
     await page.waitForURL(base + target);
   }
   await page.goto(base + '/try-linux');
-  assert.equal(await page.locator('#options tr').count(),8);
+  assert.equal(await page.locator('#options tr').count(),7);
   await check('/cloudstation-background.png');
   await page.click('#start');
   await page.click('#apps [aria-label="Terminal"]');

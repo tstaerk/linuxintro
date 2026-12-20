@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try Linux | LinuxIntro</title>
-<meta name="description" content="Compare eight ways to try Linux, test your laptop with a live USB stick, explore a simulated desktop and take the Linux quiz.">
+<meta name="description" content="Compare seven ways to try Linux, test your laptop with a live USB stick, explore a simulated desktop and take the Linux quiz.">
 <link rel="icon" href="logo.png"><script defer src="analytics.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#192f40;font:18px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}header,nav,header>a{display:flex;align-items:center;gap:1em;flex-wrap:wrap}header{background:#102b3c;padding:1rem 5%;justify-content:space-between}header a{color:white;text-decoration:none}header>a{font-size:1.35rem;font-weight:750;gap:.45em}header img{width:36px}nav{font-size:1rem;gap:.5em 1.3em}nav a:hover,[aria-current]{color:#83e5cd;text-decoration:underline;text-underline-offset:6px}main{width:min(90%,820px);margin:3rem auto}h1,h2,h3,h4{line-height:1.2;letter-spacing:-.025em;margin:1.6em 0 .6em}h1{font-size:clamp(2rem,5vw,3.3rem);margin-top:0;border-bottom:4px solid #229985;padding-bottom:.5em}a{color:#006d71}iframe,main img{display:block;width:100%;border:0;border-radius:8px;margin:1.2rem auto}iframe{aspect-ratio:16/9;background:#102b3c}
@@ -139,12 +139,15 @@ function clock(){$('time').textContent=new Date().toLocaleTimeString([],{hour:'2
 <p>Imagine running a computer inside your computer. With VirtualBox, Linux runs in a window on your Windows desktop. You can install software, experiment and start over without reinstalling Windows.</p>
 <p>Linux mostly sees virtual devices, so a working virtual sound card tells you little about your physical one.</p>
 <a href="virtual-machine.html">Create your first virtual machine →</a>
-<h2 id="browser">Run Linux in your browser</h2>
-<p>Want to try Linux right now? <a href="linux-in-browser.html">Open a Linux terminal in your browser</a>. Type <code>uname -s</code> and press Enter. When you see <code>Linux</code>, you’ve run your first Linux command.</p>
 <h2 id="server">Rent a Linux server</h2>
 <p>Want to host a website that stays online when you shut down your laptop? Rent a small Linux server and connect to it over the Internet using SSH. It’s a practical way to learn server administration.</p>
-<h2 id="cloud">CloudStation</h2>
-<p>What if you want an entire Linux desktop on the Internet? With CloudStation, you can use graphical applications from different computers through your browser. Save your work to persistent storage before deleting a cloud container.</p>
+<h2 id="browser"><span id="cloud">Run Linux in your browser with CloudStation</span></h2>
+<p>Want a Linux desktop without restarting your computer? CloudStation runs Linux on a remote server. Open it in a browser tab to use graphical applications or type commands in a terminal.</p>
+<figure style="max-width:680px;margin:1.5rem auto">
+<img src="cloudstation-desktop.png" alt="CloudStation desktop in Chrome with a terminal running top, colorful gears and a pair of eyes" style="width:100%;height:auto;margin:0">
+<figcaption class="note">CloudStation in a browser tab. The terminal lists running processes while two graphical apps, <code>glxgears</code> and <code>xeyes</code>, run alongside it.</figcaption>
+</figure>
+<p>Check the hosting cost and save your work to persistent storage before deleting the cloud container. If you just want to try a few commands for free, <a href="linux-in-browser.html">open a browser emulator</a> and type <code>uname -s</code>.</p>
 <a href="https://youtube.com/live/8b-QwVhh9l0">Watch the CloudStation tutorial →</a>
 <form id="quiz"><h2>Linux quiz</h2><p>Try all five questions, then check your answers.</p>
 <div id="questions"></div><button>Check my answers</button><button type="reset">Try again</button><output aria-live="polite"></output></form>
@@ -157,9 +160,8 @@ const methods=[
 ['dual','Dual boot with Windows','Yes','Yes','Yes','Free'],
 ['only','Replace Windows with Linux','Yes','No','Yes','Free'],
 ['vm','Create a virtual machine','Limited','Yes','Yes','Free'],
-['browser','Run Linux in your browser','No','Yes','Usually no','Free'],
 ['server','Rent a Linux server','No','Yes','Yes','Hourly or monthly'],
-['cloud','CloudStation','No','Yes','Configurable','Usage-based']];
+['browser','Linux in your browser (CloudStation)','No','Yes','Configurable','Usage-based']];
 const headings=Array.from(document.querySelectorAll('thead th'),th=>th.textContent);
 for(const [id,title,...values] of methods){
  const row=document.querySelector('#options').insertRow();
