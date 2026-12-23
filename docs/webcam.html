@@ -8,7 +8,7 @@
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
 <main><h1 id="h.263fgeomcvjd">Set up a webcam under Linux</h1>
 <p>Most webcams work with Linux as soon as you plug them in. <strong><a href="https://webcam-check.lovable.app/">Test yours here</a></strong>.</p>
-<p>If your webcam doesn&rsquo;t work, you&rsquo;ll find troubleshooting tips below. You&rsquo;ll also learn how to <a href="#h.82mjb1eexh9c_l">record video automatically</a>, for example to spot someone stealing a package from your doorstep.</p>
+<p>If your webcam doesn&rsquo;t work, you&rsquo;ll find troubleshooting tips below. You&rsquo;ll also learn how to <a href="#automation">record video automatically</a>, for example to spot someone stealing a package from your doorstep.</p>
 <nav class="jump" aria-label="On this page">
 <a href="#troubleshooting">Troubleshooting ↓</a>
 <a href="#automation">Automate picture and video taking ↓</a>
@@ -64,8 +64,10 @@ fuser -v /dev/video2</code></pre>
 <h3 id="h.w3vzjcdodwqq_l">Camera works locally but fails in a browser, Zoom or Teams</h3>
 <ol><li><p>Close the local test. In the call’s video settings, select the same physical camera and check the preview.</p></li><li><p>For a web meeting, open the site controls beside the address bar. Allow camera access for that meeting site, reload it and rejoin. Microphone permission is separate.</p></li><li><p>Check desktop privacy controls and any app-specific camera permission. Sandboxed apps may use a desktop portal and PipeWire. If only one packaged app fails, compare it with the browser version before changing drivers.</p></li></ol>
 <h2 id="automation">Automate picture and video taking</h2>
+<p>With Linux, you can take pictures and record videos automatically. You can even turn a Raspberry Pi and a webcam into a surveillance system for your doorstep!</p>
+<p>FFmpeg is a command-line tool that can capture a photo or record a video without user interaction. A script can run it on a schedule or whenever a motion sensor detects movement.</p>
 <h3 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h3>
-<p>Use Cheese’s photo or video mode for a quick recording. For a script, these FFmpeg examples save one JPEG or five seconds of silent video in the current directory. Use a capture device you tested above.</p>
+<p>Use a capture device you tested above. The first command saves a JPEG in the current directory. The second saves five seconds of silent video there.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video2 -frames:v 1 picture.jpg
 ffmpeg -f v4l2 -i /dev/video2 -t 5 -an clip.mkv</code></pre>
 <h3>Schedule a recording</h3>
