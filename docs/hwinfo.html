@@ -1,13 +1,45 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hwinfo on Linux: Installation and Examples | LinuxIntro</title><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png">
+<style>
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{text-align:left;padding:.55em;border-bottom:1px solid #d5e0e6}
+thead{background:#eff9f6}
+td code{white-space:nowrap;font-size:clamp(.8rem,3vw,1rem)}
+</style>
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
-<main><h1 id="h.57kss2j5f4v">hwinfo on Linux: Installation and Examples</h1>
-<p><strong>hwinfo</strong> is a command you run in a Linux terminal to find out which hardware your computer has detected. It shows you the model of a device, the name Linux gave it and the driver it uses.</p>
-<p>In this terminal, the command <code>sudo hwinfo --netcard</code> lists network adapters:</p>
-<a id="netcard-screen" href="hwinfo-netcard.png"><img src="hwinfo-netcard.png" width="978" height="734" style="height:auto" alt="VirtualBox terminal showing sudo hwinfo --netcard reporting an Intel PRO/1000 MT Desktop Adapter on enp0s3 with the e1000 driver active and a link detected."></a>
-<p>The first line shows what you type. Below it, you can see the password prompt and the hardware details. <a href="#h.lb8u2fx2pbwp_l">Learn how to read this output</a>.</p>
+<main><h1 id="h.57kss2j5f4v">hwinfo – Find out what hardware Linux detects</h1>
+<p>What graphics card do you have? Does Linux recognize your webcam? Which network adapter are you using? What sound card is installed in your computer?</p>
+<p>You can answer all these questions with <strong>hwinfo</strong>, a command you run in a Linux terminal. It can show you a device’s model, the name Linux gave it and the driver it uses.</p>
+<p>Open a terminal and type <code>hwinfo --help</code> to see what hardware you can examine. The green text is the terminal prompt. Type only the command after the dollar sign. If you see <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
+<pre><code><span class="prompt">user@computer:~$</span> hwinfo --help
+Usage: hwinfo [OPTIONS]
+Probe for hardware.
+Options:
+    --&lt;HARDWARE_ITEM&gt;
+        This option can be given more than once. Probe for a particular
+        HARDWARE_ITEM. Available hardware items are:
+        all, arch, bios, block, bluetooth, braille, bridge, camera,
+        cdrom, chipcard, cpu, disk, dsl, dvb, fingerprint, floppy,
+        framebuffer, gfxcard, hub, ide, isapnp, isdn, joystick, keyboard,
+        memory, mmc-ctrl, modem, monitor, mouse, netcard, network, partition,
+        pci, pcmcia, pcmcia-ctrl, pppoe, printer, redasd,
+        reallyall, scanner, scsi, smp, sound, storage-ctrl, sys, tape,
+        tv, uml, usb, usb-ctrl, vbe, wlan, xen, zip</code></pre>
+<p>Pick a hardware item from the list and put two dashes before its name. For example, <code>hwinfo --sound</code> shows your sound card.</p>
+<table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it shows</th></tr></thead>
+<tbody>
+<tr><td><code>hwinfo --cpu</code></td><td>Processor</td></tr>
+<tr><td><code>hwinfo --gfxcard</code></td><td>Graphics card</td></tr>
+<tr><td><code>hwinfo --sound</code></td><td>Sound card</td></tr>
+<tr><td><code>hwinfo --camera</code></td><td>Cameras</td></tr>
+<tr><td><code>hwinfo --netcard</code></td><td>Network adapters</td></tr>
+<tr><td><code>hwinfo --disk</code></td><td>Disks and USB sticks</td></tr>
+<tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td></tr>
+<tr><td><code>hwinfo --memory</code></td><td>Memory</td></tr>
+</tbody></table>
 <h2 id="h.fenk8o7lmgqg_l">How to identify a USB stick with hwinfo</h2>
-<p>With the USB stick unplugged, open a terminal and type <code>hwinfo --short --disk</code>. The green text is the prompt your terminal displays. Type only the command after the dollar sign. If your terminal says <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
+<p>With the USB stick unplugged, type <code>hwinfo --short --disk</code> to get a short list of disks.</p>
 <pre><code><span class="prompt">user@computer:~$</span> hwinfo --short --disk
 disk:
   /dev/sda             VBOX HARDDISK</code></pre>
@@ -40,9 +72,9 @@ sdb    28.7G disk
 <p>Keep <code>--short</code> when you want a list of names. Leave it out when you want details about a particular kind of hardware.</p>
 
 <h2 id="h.lb8u2fx2pbwp_l">Which network card and driver is Linux using?</h2>
-<p>If you’re running Linux in VirtualBox, you might be using Wi-Fi on your laptop while Linux reports an Ethernet connection. To see which network adapter the virtual machine actually sees, open a terminal inside it and run this command.</p>
-<pre><code>sudo hwinfo --netcard</code></pre>
-<p>Look at the <a href="#netcard-screen">terminal screenshot at the top of this page</a> to follow along.</p>
+<p>If you’re running Linux in VirtualBox, you might be using Wi-Fi on your laptop while Linux reports an Ethernet connection. Open a terminal inside the virtual machine to see which network adapter Linux detects.</p>
+<p>In this terminal, the command <code>sudo hwinfo --netcard</code> lists network adapters:</p>
+<a id="netcard-screen" href="hwinfo-netcard.png"><img src="hwinfo-netcard.png" width="978" height="734" style="height:auto" alt="VirtualBox terminal showing sudo hwinfo --netcard reporting an Intel PRO/1000 MT Desktop Adapter on enp0s3 with the e1000 driver active and a link detected."></a>
 <p>The <code>Model</code> line shows an Intel PRO/1000 MT Desktop Adapter. That’s the virtual Ethernet card VirtualBox presents to Linux. If you use Wi-Fi, the host computer handles that connection.</p>
 <p>Look at <code>Driver Status: e1000 is active</code> near the bottom. Linux has loaded the driver. A few lines above, <code>Link detected: yes</code> tells you the virtual network cable is connected. You still need an IP address to reach other computers on an IP network.</p>
 <p>To check for an address, take the interface name from <code>Device File</code> and use it in the next command. In this example it’s <code>enp0s3</code>.</p>
