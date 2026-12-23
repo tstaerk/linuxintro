@@ -80,12 +80,9 @@ try {
   }
   await page.click('#quiz button:first-of-type');
   assert.match(await page.innerText('#quiz output'),/^5 out of 5/);
-  await page.goto(base + '/#search');
-  await page.fill('#search','USB stick');
-  assert(await page.locator('.role a[href^="/hwinfo"]:visible').count() > 0);
-  await page.fill('#search','strace');
-  assert.equal(await page.locator('.role:visible').count(),1);
-  await page.fill('#search','');
+  await page.goto(base + '/');
+  assert.equal(await page.locator('.role h2 a, #search').count(),0);
+  assert.deepEqual(await page.locator('.role h2').allTextContents(),['Newcomer','User','Administrator','Programmer']);
   assert.equal(await page.locator('.role:visible').count(),4);
   assert.equal(await page.locator('.role .video-list a:visible').count(),4);
   for (const href of await page.locator('.role .topics a').evaluateAll(nodes=>nodes.map(a=>a.href))) {

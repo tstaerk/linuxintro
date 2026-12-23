@@ -6,20 +6,16 @@ pre .prompt{color:#176b29;font-weight:700;user-select:none}
 .directory{width:min(90%,1120px);margin-top:clamp(2rem,6vw,5rem)}
 .directory h1{border:none;margin:0;padding:0;letter-spacing:-.045em;font-size:clamp(2.35rem,6vw,4.6rem)}
 .directory>p{margin:.5rem 0 1.4rem}
-#search{width:min(100%,520px);border:1px solid #8da6ae;border-radius:8px;padding:.7rem 1rem;font:inherit;color:inherit}
-#search:focus{outline:3px solid #229985;outline-offset:2px}
-#results{font-size:1rem}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.25rem;margin-top:2rem}
 .role{--accent:#00736c;background:#f3faf8;border-top:4px solid var(--accent);border-radius:8px;padding:1.5rem}
 .role:nth-child(2){--accent:#245a9a;background:#f3f7fc}
 .role:nth-child(3){--accent:#654298;background:#f8f6fc}
-.role svg,.role h2 a,.role .topics a{color:var(--accent)}
+.role svg,.role h2,.role .topics a{color:var(--accent)}
 .role h2{margin:.5rem 0;font-size:clamp(1.35rem,2vw,1.65rem)}
-.role h2 a{display:flex;justify-content:space-between;text-decoration:none}
 .role p{font-size:1.03rem;margin:.5rem 0 1rem}
 .topics{list-style:none;padding:0;margin:1rem 0}
 .topics a{display:block;border-top:1px solid #173b5026;padding:.65rem 0;font-weight:550;text-decoration:none}
-.role h2 a:hover,.topics a:hover{text-decoration:underline}
+.topics a:hover{text-decoration:underline}
 .role .topics{font-size:1rem;margin-bottom:0}
 @media(max-width:520px){header nav{width:100%;font-size:.9rem;gap:.45rem .8rem}header{gap:.65rem}.role{padding:1.15rem}}
 main iframe,.tutorial img{max-width:352px;margin:1rem 0}

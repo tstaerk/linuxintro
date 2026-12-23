@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync, copyFileSync, readdirSync, rmSy
 const origin = 'https://www.linuxintro.org';
 const routes = [];
 mkdirSync('dist', { recursive: true });
-// Incremental builds may still contain the retired guide directories.
-for (const name of ['newcomer.html', 'user.html', 'administrator.html', 'programmer.html', 'guide-links.js']) {
+// Incremental builds may still contain the retired guide pages and scripts.
+for (const name of ['newcomer.html', 'user.html', 'administrator.html', 'programmer.html', 'guide-links.js', 'search.js']) {
   if (!readdirSync('docs').includes(name)) rmSync('dist/' + name, { force: true });
 }
 const write = (name, data) => writeFileSync('dist/' + name, data);
