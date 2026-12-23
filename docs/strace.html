@@ -37,7 +37,7 @@ openat(AT_FDCWD, "/doesnotexist", O_RDONLY) = -1 ENOENT (No such file or directo
 <p>That’s the useful line from the second trace. Even if the program had simply said “An error occurred”, you’d know the exact path it tried and why the request failed.</p>
 <h2 id="install">How to install strace</h2>
 <p>Choose the command for your distribution. You can run the examples above as your normal user.</p>
-<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
+<table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
 <tr><th scope="row">Linux Mint, Ubuntu or Debian</th><td><code>sudo apt install strace</code></td></tr>
 <tr><th scope="row">Fedora</th><td><code>sudo dnf install strace</code></td></tr>
 <tr><th scope="row">openSUSE</th><td><code>sudo zypper install strace</code></td></tr>
