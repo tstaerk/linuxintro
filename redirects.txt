@@ -1,3 +1,7 @@
+/newcomer / 301
+/user / 301
+/administrator / 301
+/programmer / 301
 /Babe /shell-guide 301
 /BaBE /shell-guide 301
 /babe /shell-guide 301

@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
 const site = 'https://www.linuxintro.org';
-const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide', '/newcomer', '/user', '/administrator',
+const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide',
   '/try-linux', '/boot-from-usb', '/virtual-machine', '/linux-in-browser', '/screenshots', '/google-drive', '/productivity'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const redirects = new Map(read('dist/_redirects').trim().split('\n').map(line => line.split(' ').slice(0,2)));
@@ -61,12 +61,10 @@ try {
       else if (new URL(href, base).origin === base) assert(pages.includes(new URL(href, base).pathname) || data.assets.includes(new URL(href, base).href),href);
     }
   }
-  for (const [bookmark, target] of Object.entries({
-    '/user#screenshots':'/screenshots', '/user#drive':'/google-drive', '/user#productivity':'/productivity',
-    '/newcomer#usb':'/boot-from-usb', '/newcomer#vm':'/virtual-machine', '/newcomer#browser':'/linux-in-browser'
-  })) {
-    await page.goto(base + bookmark, {waitUntil:'commit'});
-    await page.waitForURL(base + target);
+  for (const path of ['/newcomer','/user','/administrator','/programmer']) {
+    for (const suffix of ['', '/', '.html']) {
+      assert.equal(redirects.get(path + suffix), '/', path + suffix);
+    }
   }
   await page.goto(base + '/try-linux');
   assert.equal(await page.locator('#options tr').count(),7);
