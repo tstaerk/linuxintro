@@ -9,7 +9,7 @@
 html{scroll-padding-top:20px}main{width:min(92%,1060px);margin:2.5rem auto 5rem}
 .copy{width:100%}h1{border:none;padding:0;margin:0 0 .25em}h2{font-size:1.55rem}
 .intro{display:flex;align-items:center;justify-content:space-between;gap:32px;border-bottom:3px solid #229985;padding-bottom:24px}
-.intro p{max-width:680px;margin:.6em 0}.intro svg{width:26%;max-width:240px;flex-shrink:0}
+.intro p{max-width:680px;margin:.6em 0}.intro svg{width:34%;max-width:360px;flex-shrink:0}
 .jump{display:flex;gap:1.3em;flex-wrap:wrap;font-weight:650;font-size:16px;margin-top:1.1em}
 table{width:100%;border-spacing:0;font-size:16px;line-height:1.4;border:1px solid #d5e4e6;border-radius:10px;overflow:hidden}
 td,th{padding:13px 15px;text-align:left}thead{background:#12384b;color:white}thead th{font-weight:550}
@@ -18,6 +18,9 @@ tbody th{width:33%}tbody a{text-underline-offset:3px}td{font-variant-numeric:tab
 .yes{color:#006d59;font-weight:650}.note{font-size:15px;color:#425969}
 .copy h2{margin-top:1.65em}.copy p{margin:.75em 0}.copy li{margin:.2em 0}
 .tip{border-left:4px solid #229985;background:#eff9f6;padding:14px 20px}
+.usb-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1rem;margin-bottom:1.25rem}
+.usb-options h3{margin:0 0 .5em;font-size:1.1em}
+.usb-options p{margin:0}
 form{background:#f1f7f8;border-radius:14px;padding:clamp(16px,4vw,36px)}form h2{margin:0!important}
 fieldset{margin:24px 0;padding:0 0 20px;border:0;border-bottom:1px solid #cadcde;min-width:0}
 legend{font-weight:680;line-height:1.45;margin-bottom:10px}label{display:flex;gap:10px;padding:7px 12px;background:white;border:1px solid #d8e6e9;border-radius:7px;margin:6px 0;cursor:pointer;font-size:16px}
@@ -25,7 +28,7 @@ label:has(:checked){background:#def4ed;border-color:#148572}input{accent-color:#
 button{background:#006d71;color:white;border:0;border-radius:7px;padding:12px 18px;font:600 16px system-ui;cursor:pointer}
 button[type=reset]{background:none;color:#006d71}output{display:block;font-weight:bold;margin-top:12px}
 .feedback{font-size:16px}#quiz{margin-top:3em}
-@media(max-width:740px){.intro svg,thead{display:none}main{margin-top:1.5em}body{font-size:17px}
+@media(max-width:740px){.intro{flex-direction:column;gap:16px}.intro svg{width:min(65%,240px)}thead{display:none}main{margin-top:1.5em}body{font-size:17px}
 table,tbody,tr,th,td{display:block}tr{padding:12px 16px}tbody th{width:auto;padding:2px 0 6px;font-size:18px}
 td{display:flex;justify-content:space-between;gap:8px;padding:3px 0;text-align:right}td:before{content:attr(data-key);color:#43586a;font-weight:400;text-align:left}.jump{gap:10px 20px}}
 </style>
@@ -113,12 +116,21 @@ function clock(){$('time').textContent=new Date().toLocaleTimeString([],{hour:'2
 })();
 </script>
 <h2 id="compare">How can I try Linux?</h2>
+<div class="usb-options">
+<section class="tip">
+<h3><a href="#live">Live USB Stick — Quickly Try Linux</a></h3>
+<p>Quickly create a bootable USB stick to run Linux on your computer without installing it. You cannot upgrade the operating system. If your sound card doesn’t work because your Linux version is too old, you’ll need to create a new live USB stick with a newer version.</p>
+</section>
+<section class="tip">
+<h3><a href="#portable">Linux Installed on a USB Stick — Keep Linux Up to Date</a></h3>
+<p>Get a bootable USB stick with a fully installed Linux system. You can upgrade Linux, install additional software, and keep your files and settings — just like on a normal Linux computer.</p>
+</section>
+</div>
 <table><thead><tr><th>Method</th><th>Test local hardware</th><th>Keep Windows</th><th>Keep changes</th><th>Cost</th></tr></thead><tbody id="options"></tbody></table>
 <p class="note">Free assumes you already have the hardware. For cloud services, check storage charges as well as running costs.</p>
 <div class="copy">
 <h2 id="distributions">Which Linux distribution should I choose?</h2>
 <p>Linux comes in different versions called distributions. Linux Mint feels familiar if you’re coming from Windows. Ubuntu is a good choice if you like following step-by-step tutorials. Fedora suits people who like trying new software early.</p>
-<p><strong>Not sure? Start with Linux Mint.</strong></p>
 <h2 id="hardware">Does Linux support my computer?</h2>
 <p>When I bought a new laptop, its sound card was too new for the version of Linux Mint I tried. Ubuntu supported it.</p>
 <p>How did I find out? I booted Linux from a USB stick.</p>
@@ -132,7 +144,7 @@ function clock(){$('time').textContent=new Date().toLocaleTimeString([],{hour:'2
 <a href="boot-from-usb.html">Learn how to boot Linux from USB →</a>
 <h2 id="portable">Install Linux on a USB stick</h2>
 <p>Imagine spending an hour setting up your desktop, only to find your changes gone the next time you boot. That’s normal for a standard live session.</p>
-<p>For a portable computer in your pocket, boot the installer from one USB stick and install Linux on a second USB drive. Your apps, documents and settings stay on that drive. Check the target drive and bootloader location carefully so you leave the internal disk alone.</p>
+<p>We recommend running the installer in a <a href="#vm">virtual machine</a> and installing Linux on your USB stick. Your apps, documents and settings stay on that drive. Check the target drive and bootloader location carefully so you leave the internal disk alone.</p>
 <h2 id="dual">Install Linux alongside Windows</h2>
 <p>With <strong>dual boot</strong>, you choose an operating system each time you start the computer. Use Linux for everyday work and restart into Windows for a particular game or application.</p>
 <p>Back up your files before changing partitions. If Windows uses disk encryption, save your recovery key. Choose the installer’s “Install alongside” option if available. If you don’t see it, stop and check why before continuing.</p>
