@@ -10,20 +10,7 @@ td code{white-space:nowrap;font-size:clamp(.8rem,3vw,1rem)}
 <main><h1 id="h.57kss2j5f4v">hwinfo – Find out what hardware Linux detects</h1>
 <p>What graphics card do you have? Does Linux recognize your webcam? Which network adapter are you using? What sound card is installed in your computer?</p>
 <p>You can answer all these questions with <strong>hwinfo</strong>, a command you run in a Linux terminal. It can show you a device’s model, the name Linux gave it and the driver it uses.</p>
-<h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
-<p>Open a terminal and choose the commands for your Linux distribution. If you’re unsure which one you use, run <code>cat /etc/os-release</code> and look for <code>PRETTY_NAME</code>.</p>
-<h3>Ubuntu, Linux Mint and Debian</h3>
-<pre><code>sudo apt update
-sudo apt install hwinfo</code></pre>
-<h3>openSUSE</h3>
-<pre><code>sudo zypper install hwinfo</code></pre>
-<h3>Fedora</h3>
-<pre><code>sudo dnf install hwinfo</code></pre>
-<p>Check that the command works, then <a href="#h.fenk8o7lmgqg_l">try the USB stick experiment</a>.</p>
-<pre><code>hwinfo --version</code></pre>
-
-<h2 id="usage">How to use hwinfo</h2>
-<p>Open a terminal and type <code>hwinfo --help</code> to see what hardware you can examine. The green text is the terminal prompt. Type only the command after the dollar sign. If you see <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
+<p id="usage">Open a terminal and type <code>hwinfo --help</code> to see what hardware you can examine. The green text is the terminal prompt. Type only the command after the dollar sign. If you see <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
 <pre><code><span class="prompt">user@computer:~$</span> hwinfo --help
 Usage: hwinfo [OPTIONS]
 Probe for hardware.
@@ -51,6 +38,18 @@ Options:
 <tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td></tr>
 <tr><td><code>hwinfo --memory</code></td><td>Memory</td></tr>
 </tbody></table>
+<h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
+<p>Open a terminal and choose the commands for your Linux distribution. If you’re unsure which one you use, run <code>cat /etc/os-release</code> and look for <code>PRETTY_NAME</code>.</p>
+<h3>Ubuntu, Linux Mint and Debian</h3>
+<pre><code>sudo apt update
+sudo apt install hwinfo</code></pre>
+<h3>openSUSE</h3>
+<pre><code>sudo zypper install hwinfo</code></pre>
+<h3>Fedora</h3>
+<pre><code>sudo dnf install hwinfo</code></pre>
+<p>Check that the command works, then <a href="#h.fenk8o7lmgqg_l">try the USB stick experiment</a>.</p>
+<pre><code>hwinfo --version</code></pre>
+
 <h2 id="h.fenk8o7lmgqg_l">How to identify a USB stick with hwinfo</h2>
 <p>With the USB stick unplugged, type <code>hwinfo --short --disk</code> to get a short list of disks.</p>
 <pre><code><span class="prompt">user@computer:~$</span> hwinfo --short --disk
