@@ -27,17 +27,18 @@ Options:
         reallyall, scanner, scsi, smp, sound, storage-ctrl, sys, tape,
         tv, uml, usb, usb-ctrl, vbe, wlan, xen, zip</code></pre>
 <p>Pick a hardware item from the list and put two dashes before its name. For example, <code>hwinfo --sound</code> shows your sound card.</p>
+<p><code>hwinfo</code> shows mostly static hardware information, such as your processor model, graphics card or network adapter. To find out what your hardware is doing right now, use the commands in the <strong>Dynamic info</strong> column. Some commands show current configuration rather than activity.</p>
 <table>
-<thead><tr><th scope="col">Command</th><th scope="col">What it shows</th></tr></thead>
+<thead><tr><th scope="col">Command</th><th scope="col">What it shows</th><th scope="col">Dynamic info</th></tr></thead>
 <tbody>
-<tr><td><code>hwinfo --cpu</code></td><td>Processor</td></tr>
-<tr><td><code>hwinfo --gfxcard</code></td><td>Graphics card</td></tr>
-<tr><td><code>hwinfo --sound</code></td><td>Sound card</td></tr>
-<tr><td><code>hwinfo --camera</code></td><td>Cameras</td></tr>
-<tr><td><code>hwinfo --netcard</code></td><td>Network adapters</td></tr>
-<tr><td><code>hwinfo --disk</code></td><td>Disks and USB sticks</td></tr>
-<tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td></tr>
-<tr><td><code>hwinfo --memory</code></td><td>Memory</td></tr>
+<tr><td><code>hwinfo --cpu</code></td><td>Processor model</td><td><code>top</code> — CPU usage</td></tr>
+<tr><td><code>hwinfo --gfxcard</code></td><td>Graphics card</td><td>—</td></tr>
+<tr><td><code>hwinfo --sound</code></td><td>Sound card</td><td>—</td></tr>
+<tr><td><code>hwinfo --camera</code></td><td>Cameras</td><td>—</td></tr>
+<tr><td><code>hwinfo --netcard</code></td><td>Network adapters</td><td><code>ip a s</code> — IP addresses; <code>iptraf-ng</code> — traffic statistics; <code>tcpdump</code> — traffic itself (packets)</td></tr>
+<tr><td><code>hwinfo --disk</code></td><td>Disks and USB sticks</td><td><code>iostat -dx 1</code> — disk activity</td></tr>
+<tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td><td>—</td></tr>
+<tr><td><code>hwinfo --memory</code></td><td>Installed memory</td><td><code>free -h</code> — memory usage; <code>vmstat 1</code> — system activity</td></tr>
 </tbody></table>
 <h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
 <p>Choose the command for your distribution.</p>
