@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Find Your Linux Distribution | LinuxIntro</title>
+<meta name="description" content="Find out which Linux distribution and version you are running using the desktop settings or a simple terminal command.">
+<script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico">
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
+<main>
+<h1>How to find out your Linux distribution</h1>
+<p>Are you using Ubuntu, Linux Mint, Fedora, Debian or something else? Your <strong>Linux distribution</strong> (often shortened to <em>distro</em>) is the version of Linux packaged with software, tools and a desktop environment. Knowing its name helps you follow the right installation instructions.</p>
+<h2>Option 1: Look in your desktop settings</h2>
+<p>Open your system's <strong>Settings</strong> and look for <strong>About</strong>, <strong>System Information</strong> or a similarly named page. Many Linux desktops show the distribution and version there. The exact menu names vary.</p>
+<h2>Option 2: Use a terminal</h2>
+<p><a href="open_a_terminal.html">Open a terminal</a> and type:</p>
+<pre><code><span class="prompt">user@computer:~$</span> cat /etc/os-release</code></pre>
+<p>For example, on Ubuntu you might see:</p>
+<pre><code>PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+ID=ubuntu</code></pre>
+<p>The most useful fields are <code>PRETTY_NAME</code> (the human-readable distribution and version), <code>ID</code> (the distribution identifier) and <code>VERSION_ID</code> (the version number). Your output will depend on what is installed.</p>
+<p>To display only the friendly name, run:</p>
+<pre><code><span class="prompt">user@computer:~$</span> grep '^PRETTY_NAME=' /etc/os-release</code></pre>
+<h2>Distribution vs. desktop environment</h2>
+<p><strong>Ubuntu</strong> and <strong>Linux Mint</strong> are distributions. <strong>GNOME</strong>, <strong>KDE Plasma</strong> and <strong>Cinnamon</strong> are desktop environments: they determine how your graphical desktop looks and works. Two people can use the same distribution with different desktops.</p>
+<p>Now that you know your distribution, return to <a href="open_a_terminal.html">opening a terminal</a> or try <a href="hwinfo.html">finding your hardware with hwinfo</a>.</p>
+</main></html>
