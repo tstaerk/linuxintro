@@ -35,7 +35,7 @@ Options:
 <tr><td><code>hwinfo --cpu</code></td><td>Processor model</td><td><code>top</code> — CPU usage</td></tr>
 <tr><td><code>hwinfo --gfxcard</code></td><td>Graphics card</td><td>—</td></tr>
 <tr><td><code>hwinfo --sound</code></td><td>Sound card</td><td>—</td></tr>
-<tr><td><code>hwinfo --camera</code></td><td>Cameras</td><td>—</td></tr>
+<tr><td><code>hwinfo --camera</code></td><td>Cameras (may miss USB webcams)</td><td><code>v4l2-ctl --list-devices</code> — detected video devices</td></tr>
 <tr><td><code>hwinfo --netcard</code></td><td>Network adapters</td><td><code>ip a s</code> — IP addresses<br>
 <code>iptraf-ng</code> — traffic statistics<br>
 <code>tcpdump</code> — traffic itself (packets)</td></tr>
@@ -44,6 +44,7 @@ Options:
 <tr><td><code>hwinfo --memory</code></td><td>Installed memory</td><td><code>free -h</code> — memory usage<br>
 <code>vmstat 1</code> — system activity</td></tr>
 </tbody></table>
+<p>If <code>hwinfo --camera</code> shows nothing, try <code>v4l2-ctl --list-devices</code> (provided by the <code>v4l-utils</code> package). Some working USB webcams appear as <em>unknown</em> under <code>hwinfo --usb</code> even though Linux detects them as video devices.</p>
 <h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
 <p>Choose the command for your distribution.</p>
 <table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
