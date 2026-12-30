@@ -42,20 +42,18 @@ Options:
 <code>iptraf-ng</code> — traffic statistics<br>
 <code>tcpdump</code> — traffic itself (packets)</td></tr>
 <tr><td><code>hwinfo --disk</code></td><td>Disks and USB sticks</td><td><code>iostat -dx 1</code> — disk activity</td></tr>
-<tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td><td><code>iwconfig</code> — detected wireless LANs</td></tr>
+<tr><td><code>hwinfo --wlan</code></td><td>Wireless network adapters</td><td><code>iwlist scan</code> — nearby wireless networks</td></tr>
 <tr><td><code>hwinfo --memory</code></td><td>Installed memory</td><td><code>free -h</code> — memory usage<br>
 <code>vmstat 1</code> — system activity</td></tr>
 </tbody></table>
 <p><strong>About webcams:</strong> If <code>hwinfo --camera</code> shows nothing, try <code>v4l2-ctl --list-devices</code> (provided by the <code>v4l-utils</code> package). Some working USB webcams appear as <em>unknown</em> under <code>hwinfo --usb</code> even though Linux detects them as video devices.</p>
 <h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
-<p>Choose the command for your distribution.</p>
+<p>To install hwinfo, <a href="open_a_terminal.html">open a terminal</a> and run the command fitting your distribution.</p>
 <table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
 <tr><th scope="row">Linux Mint, Ubuntu or Debian</th><td><code>sudo apt install hwinfo</code></td></tr>
 <tr><th scope="row">Fedora</th><td><code>sudo dnf install hwinfo</code></td></tr>
 <tr><th scope="row">openSUSE</th><td><code>sudo zypper install hwinfo</code></td></tr>
 </tbody></table>
-<p>Check that the command works, then <a href="#h.fenk8o7lmgqg_l">try the USB stick experiment</a>.</p>
-<pre><code>hwinfo --version</code></pre>
 
 <h2 id="h.fenk8o7lmgqg_l">How to identify a USB stick with hwinfo</h2>
 <p>With the USB stick unplugged, type <code>hwinfo --short --disk</code> to get a short list of disks.</p>
