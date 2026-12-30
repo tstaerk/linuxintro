@@ -4,6 +4,7 @@
 <style>
 table{width:100%;border-collapse:collapse;font-size:1rem}
 th,td{padding:.6em;text-align:left;border-bottom:1px solid #d5e0e6}
+table:first-of-type th:first-child,table:first-of-type td:first-child{white-space:nowrap}
 thead{background:#eff9f6}
 td code{font-size:.92em}
 @media(max-width:600px){thead{display:none}td,th,tbody,tr,table{display:block}tbody th{border:0;padding-bottom:0}td{padding-top:.2em}}
@@ -36,6 +37,7 @@ Options:
 <tr><td><code>hwinfo --gfxcard</code></td><td>Graphics card</td><td>—</td></tr>
 <tr><td><code>hwinfo --sound</code></td><td>Sound card</td><td>—</td></tr>
 <tr><td><code>hwinfo --camera</code></td><td>Cameras (may miss USB webcams)</td><td><code>v4l2-ctl --list-devices</code> — detected video devices</td></tr>
+<tr><td><code>hwinfo --usb</code></td><td>USB devices</td><td>—</td></tr>
 <tr><td><code>hwinfo --netcard</code></td><td>Network adapters</td><td><code>ip a s</code> — IP addresses<br>
 <code>iptraf-ng</code> — traffic statistics<br>
 <code>tcpdump</code> — traffic itself (packets)</td></tr>
@@ -44,7 +46,7 @@ Options:
 <tr><td><code>hwinfo --memory</code></td><td>Installed memory</td><td><code>free -h</code> — memory usage<br>
 <code>vmstat 1</code> — system activity</td></tr>
 </tbody></table>
-<p>If <code>hwinfo --camera</code> shows nothing, try <code>v4l2-ctl --list-devices</code> (provided by the <code>v4l-utils</code> package). Some working USB webcams appear as <em>unknown</em> under <code>hwinfo --usb</code> even though Linux detects them as video devices.</p>
+<p><strong>About webcams:</strong> If <code>hwinfo --camera</code> shows nothing, try <code>v4l2-ctl --list-devices</code> (provided by the <code>v4l-utils</code> package). Some working USB webcams appear as <em>unknown</em> under <code>hwinfo --usb</code> even though Linux detects them as video devices.</p>
 <h2 id="h.cv0rvue9g0dz_l">How to install hwinfo</h2>
 <p>Choose the command for your distribution.</p>
 <table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
