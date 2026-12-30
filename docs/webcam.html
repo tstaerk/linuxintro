@@ -1,6 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Set up a webcam under Linux | LinuxIntro</title><meta name="description" content="Test your webcam on Linux Mint, Ubuntu and more. Troubleshoot problems and automate snapshots with FFmpeg. No installation needed to test."><script defer src="analytics.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico"">
 <style>
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{padding:.6em;text-align:left;border-bottom:1px solid #d5e0e6}
+thead{background:#eff9f6}
+td code{font-size:.92em}
+@media(max-width:600px){thead{display:none}td,th,tbody,tr,table{display:block}tbody th{border:0;padding-bottom:0}td{padding-top:.2em}}
 .jump{gap:1.3em;font-weight:650;font-size:16px;margin-top:1.1em}
 .jump a:hover{color:#004e52}
 @media(max-width:740px){.jump{gap:10px 20px}}
@@ -26,14 +31,12 @@
 <iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/isOfPf6UxYY" allowfullscreen></iframe>
 <h3 id="h.9w0hfke4eieb_l">Install the Linux webcam tools</h3>
 <p>Open Terminal from the applications menu. If you’re unsure which distribution you use, run cat /etc/os-release and read PRETTY_NAME. Choose one line below. The usbutils package supplies lsusb and v4l-utils supplies v4l2-ctl.</p>
-<pre><code># Ubuntu, Linux Mint and Debian
-sudo apt install usbutils v4l-utils
-# Fedora
-sudo dnf install usbutils v4l-utils
-# Arch Linux and Manjaro
-sudo pacman -S usbutils v4l-utils
-# openSUSE
-sudo zypper install usbutils v4l-utils</code></pre>
+<table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
+<tr><th scope="row">Linux Mint, Ubuntu or Debian</th><td><code>sudo apt install usbutils v4l-utils</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install usbutils v4l-utils</code></td></tr>
+<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S usbutils v4l-utils</code></td></tr>
+<tr><th scope="row">openSUSE</th><td><code>sudo zypper install usbutils v4l-utils</code></td></tr>
+</tbody></table>
 <h3 id="h.2oq5aoy0h9i_l">Does Linux detect the webcam?</h3>
 <pre><code>lsusb
 lsusb -t</code></pre>
