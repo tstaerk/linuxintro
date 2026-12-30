@@ -38,11 +38,10 @@ td code{font-size:.92em}
 <tr><th scope="row">openSUSE</th><td><code>sudo zypper install usbutils v4l-utils</code></td></tr>
 </tbody></table>
 <h3 id="h.2oq5aoy0h9i_l">Does Linux detect the webcam?</h3>
-<pre><code>lsusb
-lsusb -t</code></pre>
-<p>For an external webcam, run lsusb before and after plugging it in. The new line identifies the device even if its name never mentions a camera. Save the vendor and product ID, such as 046d:08da for the Logitech QuickCam Messenger in our original openSUSE example.</p>
-<p>If nothing changes, try a direct USB port, a known working data cable and another computer. For a built-in camera, check whether it’s enabled in the laptop firmware settings.</p>
-<p>Some laptops use a MIPI sensor instead of USB. It won’t appear in lsusb. Check your distribution’s support for the exact laptop model, sensor and image processor. These cameras may need firmware and a camera stack such as libcamera. Try a compatible desktop Camera app before drawing conclusions from a direct video test.</p>
+<p>Run <code>hwinfo --camera</code> in a terminal to see whether Linux recognizes your camera. The <a href="hwinfo.html">hwinfo guide</a> explains how to install and use this hardware detection tool.</p>
+<pre><code><span class="prompt">user@computer:~$</span> hwinfo --camera</code></pre>
+<p>Look for your camera's model, device details and driver information in the output. If no camera appears, check its physical shutter, try another USB port or cable for an external webcam, and check firmware settings for a built-in camera.</p>
+<p>Some built-in cameras use MIPI sensors and may need specific firmware or a camera stack such as libcamera. If <code>hwinfo</code> does not show your camera, that alone does not prove Linux cannot use it. Check your distribution's support for the exact laptop and camera model.</p>
 <h3 id="h.2oqbcwgg5j0t_l">USB detects the camera but /dev/video* is missing</h3>
 <p>For a USB Video Class (UVC) webcam, look for Class=Video, Driver=uvcvideo in the lsusb tree. Linux normally loads this driver automatically. If you have the optional hwinfo package, sudo hwinfo --usb gives a more detailed inventory. Match the ID and check each interface. In the QuickCam example, snd-usb-audio handled the microphone. That tells you nothing about video capture.</p>
 <pre><code>lsmod | grep uvcvideo
