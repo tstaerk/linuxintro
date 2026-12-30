@@ -18,14 +18,14 @@
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
 <main>
 <h1>How to open a terminal on Linux</h1>
-<p>A terminal is a window where you can type commands to control your Linux computer. You don't need to be an expert to use it.</p>
+<p>A terminal, also commonly called a console, is a window where you can type commands to control your Linux computer. You don't need to be an expert to use it.</p>
 <figure class="terminal-figure"><a href="#terminal-image" title="Enlarge terminal screenshot"><img src="Screenshot%20from%202026-12-30%2010-14-29.png" alt="Linux terminal showing a shell prompt ready to accept a command" width="1054" height="626" style="display:block;width:100%;height:auto" loading="lazy"></a><figcaption style="padding:.65rem .35rem .3rem;font-size:.95rem;color:#202122">Terminal running under Linux</figcaption></figure>
 <div id="terminal-image" class="terminal-lightbox" role="dialog" aria-label="Enlarged terminal screenshot">
 <a href="#terminal-screenshot" class="close-lightbox" aria-label="Close enlarged image">×</a>
 <a href="#terminal-screenshot" aria-label="Close enlarged image"><img src="Screenshot%20from%202026-12-30%2010-14-29.png" alt="Linux terminal showing a shell prompt ready to accept a command"></a>
 </div>
 <h2 id="terminal-screenshot">Option 1: Keyboard shortcut</h2>
-<p>On many Linux desktops, including Ubuntu and Linux Mint, press <strong>Ctrl + Alt + T</strong>. A terminal window should open.</p>
+<p>On many Linux desktops, including Ubuntu and Linux Mint (<a href="find_your_linux_distribution.html">find out your distribution</a>), press <strong>Ctrl + Alt + T</strong>. A terminal window should open.</p>
 
 <h2>Option 2: Application menu</h2>
 <p>Open your desktop's application menu, search for <strong>Terminal</strong>, and click the terminal application. Depending on your desktop, it may be called <strong>GNOME Terminal</strong>, <strong>Konsole</strong>, or <strong>Xfce Terminal</strong>.</p>
@@ -46,5 +46,11 @@
 
 <p>Text terminals have roots in the teleprinters of the 1930s, long before Linux existed. Modern Linux terminals preserve the idea of interacting with a computer by typing commands. The video shows just how far back that tradition goes.</p>
 <div style="clear:both"></div>
+<h2>How a terminal works</h2>
+<p>The terminal is the interface where you <strong>type commands</strong> and see their output. Inside it, a <strong>shell</strong> (often Bash) reads your commands, interprets them and runs the requested programs. The programs interact with Linux and return results to the terminal.</p>
+<pre><code>You → Terminal → Shell → Command / program → Linux
+                      ↓
+                Output returns to the terminal</code></pre>
+<p>For example, when you type <code>pwd</code>, the terminal passes the text to the shell. The shell executes the command, and the terminal displays your current directory.</p>
 <p>Ready to try a hardware command? Continue with the <a href="hwinfo.html">hwinfo guide</a>.</p>
 </main></html>
