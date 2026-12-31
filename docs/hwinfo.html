@@ -11,24 +11,6 @@ td code{font-size:.92em}
 </style>
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
 <main><h1 id="h.57kss2j5f4v">hwinfo – Find out what hardware Linux detects</h1>
-<p>What graphics card do you have? Does Linux recognize your webcam? Which network adapter are you using? What sound card is installed in your computer?</p>
-<p>You can answer all these questions with <strong>hwinfo</strong>, a command you run in a Linux terminal. It can show you a device’s model, the name Linux gave it and the driver it uses. This guide covers both static hardware information and dynamic information, such as CPU usage, disk activity and network traffic, using complementary Linux commands.</p>
-<p id="usage">Open a terminal and type <code>hwinfo --help</code> to see what hardware you can examine. The green text is the terminal prompt. Type only the command after the dollar sign. If you see <code>hwinfo: command not found</code>, jump to <a href="#h.cv0rvue9g0dz_l">the installation instructions</a>.</p>
-<pre><code><span class="prompt">user@computer:~$</span> hwinfo --help
-Usage: hwinfo [OPTIONS]
-Probe for hardware.
-Options:
-    --&lt;HARDWARE_ITEM&gt;
-        This option can be given more than once. Probe for a particular
-        HARDWARE_ITEM. Available hardware items are:
-        all, arch, bios, block, bluetooth, braille, bridge, camera,
-        cdrom, chipcard, cpu, disk, dsl, dvb, fingerprint, floppy,
-        framebuffer, gfxcard, hub, ide, isapnp, isdn, joystick, keyboard,
-        memory, mmc-ctrl, modem, monitor, mouse, netcard, network, partition,
-        pci, pcmcia, pcmcia-ctrl, pppoe, printer, redasd,
-        reallyall, scanner, scsi, smp, sound, storage-ctrl, sys, tape,
-        tv, uml, usb, usb-ctrl, vbe, wlan, xen, zip</code></pre>
-<p>Pick a hardware item from the list and put two dashes before its name. For example, <code>hwinfo --sound</code> shows your sound card.</p>
 <p><code>hwinfo</code> shows mostly static hardware information, such as your processor model, graphics card or network adapter. To find out what your hardware is doing right now, use the commands in the <strong>Dynamic info</strong> column. Some commands show current configuration rather than activity.</p>
 <table>
 <thead><tr><th scope="col">Command</th><th scope="col">What it shows</th><th scope="col">Dynamic info</th></tr></thead>
