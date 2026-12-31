@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8787').origin;
 const site = 'https://www.linuxintro.org';
-const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide',
+const pages = ['/', '/home', '/webcam', '/block-devices', '/hwinfo', '/strace', '/shell-guide', '/BaBE', '/open_a_terminal', '/find_your_linux_distribution',
   '/try-linux', '/boot-from-usb', '/virtual-machine', '/linux-in-browser', '/screenshots', '/google-drive', '/productivity'];
 const read = file => readFileSync(file, 'utf8').replaceAll('\r', '');
 const redirects = new Map(read('dist/_redirects').trim().split('\n').map(line => line.split(' ').slice(0,2)));

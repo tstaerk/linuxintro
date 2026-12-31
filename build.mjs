@@ -15,7 +15,7 @@ for (const line of readFileSync('redirects.txt', 'utf8').trim().split(/\r?\n/)) 
 }
 
 for (const file of readdirSync('docs', { withFileTypes: true })) {
-  if (!file.isFile() || file.name === 'Babe.html') continue;
+  if (!file.isFile()) continue;
   if (!file.name.endsWith('.html') || /^google[\da-f]+\.html$/i.test(file.name)) {
     copyFileSync('docs/' + file.name, 'dist/' + file.name);
     continue;

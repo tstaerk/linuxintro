@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bash by Examples (BaBE) | LinuxIntro</title>
+<meta name="description" content="Learn Bash by example, from Hello World to shell parameters, redirections, loops, functions, signals and Unix text tools.">
+<script defer src="analytics.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico">
+<style>
+
+
+.map{display:block;position:relative;width:min(96vw,1099px);left:50%;transform:translateX(-50%);margin:1em 0}
+.map img{margin:0;height:auto}
+.map a{position:absolute;border-radius:10px}
+.map a:hover,.map a:focus-visible{outline:3px solid #006d71;background:#ffffff25}
+.back{font-size:.85rem;display:inline-block;margin-bottom:.3em}
+details nav{margin:1em 0}
+summary{cursor:pointer;color:#006d71}
+figure{margin:1.5rem 0}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-size:.95rem;font-weight:650}
+button{font:inherit;color:#006d71;background:white;border:1px solid;border-radius:5px;padding:.3em .8em;cursor:pointer}
+button:hover{background:#eff9f6}
+figure pre{margin:.5rem 0 0}
+pre.output{background:#102b3c;color:white;margin:0;border-top:3px solid #229985}
+h2{scroll-margin-top:1em}
+</style>
+<header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
+<main>
+<h1>Bash by Examples</h1>
+<p>How do you make a script greet you by name, back up every text file or react to Ctrl+C? Start with <a href="#hello">Hello world</a> or pick a branch of the map to try an example.</p>
+<nav class="map" id="map" aria-label="Linux Shell Scripting mind map">
+<img src="BaBE-mindmap.jpg" width="1099" height="685" alt="Linux Shell Scripting. Select a topic to jump to its example or use the chapter list below.">
+<a href="#hello" aria-label="Go to hello" style="left:49.409%;top:52.117%;width:9.099%;height:8.467%"></a>
+<a href="#tools" aria-label="Go to tools" style="left:42.129%;top:34.599%;width:12.739%;height:6.423%"></a>
+<a href="#tools" aria-label="Go to tools" tabindex="-1" aria-hidden="true" style="left:29.390%;top:56.496%;width:12.102%;height:6.423%"></a>
+<a href="#grep" aria-label="Go to grep" style="left:37.580%;top:17.080%;width:5.914%;height:6.423%"></a>
+<a href="#grep" aria-label="Go to grep" tabindex="-1" aria-hidden="true" style="left:36.761%;top:2.628%;width:11.738%;height:6.131%"></a>
+<a href="#tr" aria-label="Go to tr" style="left:31.210%;top:21.460%;width:5.641%;height:6.423%"></a>
+<a href="#tr" aria-label="Go to tr" tabindex="-1" aria-hidden="true" style="left:22.111%;top:5.401%;width:9.736%;height:8.467%"></a>
+<a href="#wc" aria-label="Go to wc" style="left:25.751%;top:27.299%;width:5.641%;height:6.423%"></a>
+<a href="#wc" aria-label="Go to wc" tabindex="-1" aria-hidden="true" style="left:10.282%;top:18.540%;width:12.739%;height:8.467%"></a>
+<a href="#awk" aria-label="Go to awk" style="left:20.291%;top:34.599%;width:5.641%;height:6.423%"></a>
+<a href="#awk" aria-label="Go to awk" tabindex="-1" aria-hidden="true" style="left:6.733%;top:33.285%;width:9.190%;height:8.175%"></a>
+<a href="#sed" aria-label="Go to sed" style="left:17.561%;top:43.358%;width:5.641%;height:6.423%"></a>
+<a href="#sed" aria-label="Go to sed" tabindex="-1" aria-hidden="true" style="left:1.274%;top:46.423%;width:12.102%;height:8.175%"></a>
+<a href="#dialog" aria-label="Go to dialog" style="left:41.219%;top:49.197%;width:6.733%;height:6.423%"></a>
+<a href="#pipes" aria-label="Go to pipes" style="left:16.652%;top:56.496%;width:6.733%;height:6.423%"></a>
+<a href="#pipes" aria-label="Go to pipes" tabindex="-1" aria-hidden="true" style="left:8.553%;top:63.942%;width:5.460%;height:6.131%"></a>
+<a href="#pipes" aria-label="Go to pipes" tabindex="-1" aria-hidden="true" style="left:65.878%;top:88.759%;width:5.460%;height:6.131%"></a>
+<a href="#files" aria-label="Go to files" style="left:59.509%;top:30.365%;width:7.643%;height:6.131%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:48.499%;top:14.161%;width:6.915%;height:6.423%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:58.508%;top:11.241%;width:8.098%;height:6.423%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:69.427%;top:14.161%;width:8.189%;height:6.423%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:23.112%;top:71.241%;width:9.372%;height:6.131%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:12.193%;top:74.161%;width:5.460%;height:6.131%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:14.923%;top:81.460%;width:5.460%;height:6.131%"></a>
+<a href="#files" aria-label="Go to files" tabindex="-1" aria-hidden="true" style="left:21.292%;top:88.759%;width:5.460%;height:6.131%"></a>
+<a href="#signals" aria-label="Go to signals" style="left:69.427%;top:36.058%;width:9.463%;height:8.467%"></a>
+<a href="#signals" aria-label="Go to signals" tabindex="-1" aria-hidden="true" style="left:79.436%;top:24.380%;width:14.650%;height:6.423%"></a>
+<a href="#functions" aria-label="Go to functions" style="left:71.338%;top:50.803%;width:8.007%;height:6.131%"></a>
+<a href="#functions" aria-label="Go to functions" tabindex="-1" aria-hidden="true" style="left:84.986%;top:44.964%;width:14.195%;height:14.307%"></a>
+<a href="#conditions" aria-label="Go to conditions" style="left:69.427%;top:60.876%;width:8.826%;height:6.423%"></a>
+<a href="#conditions" aria-label="Go to conditions" tabindex="-1" aria-hidden="true" style="left:84.986%;top:68.321%;width:12.739%;height:6.131%"></a>
+<a href="#conditions" aria-label="Go to conditions" tabindex="-1" aria-hidden="true" style="left:79.436%;top:78.394%;width:6.369%;height:6.423%"></a>
+<a href="#conditions" aria-label="Go to conditions" tabindex="-1" aria-hidden="true" style="left:57.689%;top:77.080%;width:8.280%;height:6.131%"></a>
+<a href="#conditions" aria-label="Go to conditions" tabindex="-1" aria-hidden="true" style="left:58.599%;top:89.343%;width:6.005%;height:6.423%"></a>
+<a href="#variables" aria-label="Go to variables" style="left:66.697%;top:71.095%;width:8.189%;height:6.423%"></a>
+<a href="#variables" aria-label="Go to variables" tabindex="-1" aria-hidden="true" style="left:72.157%;top:84.234%;width:5.641%;height:6.423%"></a>
+<a href="#loops" aria-label="Go to loops" style="left:47.589%;top:72.555%;width:6.460%;height:6.423%"></a>
+<a href="#loops" aria-label="Go to loops" tabindex="-1" aria-hidden="true" style="left:43.949%;top:85.109%;width:6.278%;height:6.423%"></a>
+<a href="#loops" aria-label="Go to loops" tabindex="-1" aria-hidden="true" style="left:51.774%;top:85.109%;width:5.641%;height:6.423%"></a>
+<a href="#parameters" aria-label="Go to parameters" style="left:31.301%;top:80.000%;width:9.281%;height:6.131%"></a>
+<a href="#parameters" aria-label="Go to parameters" tabindex="-1" aria-hidden="true" style="left:29.299%;top:92.263%;width:5.641%;height:6.423%"></a>
+<a href="#parameters" aria-label="Go to parameters" tabindex="-1" aria-hidden="true" style="left:36.579%;top:92.263%;width:5.641%;height:6.423%"></a>
+</nav>
+<p><a href="BaBE-mindmap.jpg" target="_blank" rel="noopener">View the full-size mind map</a></p>
+<details><summary>All 14 chapters</summary><nav aria-label="Chapters">
+<a href="#hello">1. Hello world</a>
+<a href="#commands">2. Calling commands</a>
+<a href="#variables">3. Variables and input</a>
+<a href="#parameters">4. Parameters</a>
+<a href="#status">5. Return codes and negation</a>
+<a href="#pipes">6. Storing output and piping</a>
+<a href="#conditions">7. Conditions and line breaks</a>
+<a href="#files">8. Streams and redirections</a>
+<a href="#loops">9. For and while loops</a>
+<a href="#processes">10. Background jobs and subshells</a>
+<a href="#functions">11. Functions</a>
+<a href="#signals">12. Reacting to Ctrl+C</a>
+<a href="#tools">13. Helpful programs</a>
+<a href="#dialog">14. A dialog in the terminal</a>
+</nav></details>
+<p>Some examples create or replace files. Before jumping ahead, set up the <a href="#hello">practice directory</a> in the first lesson.</p>
+<section><h2 id="hello">1. Hello world</h2><a class="back" href="#map">↑ Map</a>
+<p>The easiest way to get your feet wet with a programming language is to write a program that says hello. <a href="open_a_terminal.html">Open a terminal</a>, type <code>bash</code> and press Enter. Make a fresh practice directory for the files in this tutorial.</p>
+<figure><figcaption>Bash</figcaption><pre><code>work=$(mktemp -d) &amp;&amp; cd "$work" &amp;&amp; pwd</code></pre></figure>
+<p>If you see an error, stop here. Otherwise stay in this directory. Copy the whole block below, including the final <code>EOF</code> on its own line. The first and last lines tell <code>cat</code> to save the two lines between them in a file named <code>hello</code>.</p>
+<figure><figcaption>Bash</figcaption><pre><code>cat &gt; hello &lt;&lt;'EOF'
+#!/bin/bash
+echo "Hello, world!"
+EOF
+chmod +x hello
+./hello</code></pre><pre class="output">Hello, world!</pre></figure>
+<p>The first line of the file, the <em>shebang</em>, tells Linux which interpreter to use. <code>chmod +x</code> makes the file executable. The <code>./</code> means “in this directory”. Try <code>bash hello</code> as well. When you call Bash yourself, the file only needs to be readable.</p>
+</section>
+<section><h2 id="commands">2. Calling commands</h2><a class="back" href="#map">↑ Map</a>
+<p>What else can you put in a script? Try a command you already use in the terminal.</p>
+<figure><figcaption>Bash</figcaption><pre><code>echo "Latest modified files at the bottom"
+ls -ltr
+echo "Continuing with the script"</code></pre></figure>
+<p>The long listing (<code>-l</code>) is sorted by modification time (<code>-t</code>) in reverse order (<code>-r</code>). Bash waits for the listing to finish before printing the final message. Later you’ll see how to <a href="#processes">run two commands at once</a>.</p>
+</section>
+<section><h2 id="variables">3. Variables and input</h2><a class="back" href="#map">↑ Map</a>
+<p>Ask for a name. When the prompt appears, enter <strong>Thorsten</strong>.</p>
+<figure><figcaption>Bash</figcaption><pre><code>read -r -p "What is your name? " name</code></pre></figure>
+<p>Now print the name, then add the syllable “owa” to it.</p>
+<figure><figcaption>Bash</figcaption><pre><code>echo "Hello, $name"
+echo "With the extra syllable it becomes ${name}owa"</code></pre><pre class="output">Hello, Thorsten
+With the extra syllable it becomes Thorstenowa</pre></figure>
+<p><strong>Common mistake</strong> — <code>$nameowa</code> asks for a variable named <code>nameowa</code>. Braces mark where the name ends. And use <code>read -r name</code> to store a value. Writing <code>read -r $name</code> would expand the old value first.</p>
+</section>
+<section><h2 id="parameters">4. Parameters</h2><a class="back" href="#map">↑ Map</a>
+<p>How do you give a script a name without waiting for a question? Pass it on the command line.</p>
+<figure><figcaption>Bash</figcaption><pre><code>cat &gt; show &lt;&lt;'EOF'
+#!/bin/bash
+echo "First parameter: $1"
+printf 'Argument: %s\n' "$@"
+args=("$@")
+echo "Second parameter: ${args[1]}"
+EOF
+bash show Thorsten "New York"</code></pre><pre class="output">First parameter: Thorsten
+Argument: Thorsten
+Argument: New York
+Second parameter: New York</pre></figure>
+<p>Script parameters start at 1. Array positions start at 0. Quoted <code>"$@"</code> keeps each argument intact. Remove the quotes around New York when you run the script and see what happens to the second parameter.</p>
+</section>
+<section><h2 id="status">5. Return codes and negation</h2><a class="back" href="#map">↑ Map</a>
+<p>A command can tell you whether it succeeded without printing a word. Read <code>$?</code> immediately afterwards. The next command replaces it.</p>
+<figure><figcaption>Bash</figcaption><pre><code>true; echo "$?"
+false; echo "$?"
+! false; echo "$?"</code></pre><pre class="output">0
+1
+0</pre></figure>
+<p>Zero means success. A nonzero value indicates some other outcome. For example, <code>grep</code> returns 1 when it finds no match. The exclamation mark reverses success and failure.</p>
+</section>
+<section><h2 id="pipes">6. Storing output and piping</h2><a class="back" href="#map">↑ Map</a>
+<p>What kind of processor does your system report? Store the answer in a variable and use it in a sentence.</p>
+<figure><figcaption>Bash</figcaption><pre><code>arch=$(uname -m)
+echo "System architecture: $arch"</code></pre></figure>
+<p>For example, you might see “System architecture: x86_64” Command substitution removes trailing newlines. Older scripts use backticks for the same job. The parentheses are easier to nest.</p>
+<figure><figcaption>Bash</figcaption><pre><code>uname -m | while IFS= read -r machine; do
+  echo "System architecture: $machine"
+done</code></pre></figure>
+<p>A pipe sends standard output to the next command’s standard input. <strong>Common mistake</strong> — <code>uname -m | read machine</code> usually sets the variable in a separate Bash process. Use the variable inside the loop, or use command substitution to keep it afterwards.</p>
+</section>
+<section><h2 id="conditions">7. Conditions and line breaks</h2><a class="back" href="#map">↑ Map</a>
+<p>Bash uses a command’s return code to choose a branch. Try the name from the original LinuxIntro example.</p>
+<figure><figcaption>Bash</figcaption><pre><code>name=Thorsten
+if [ "$name" = "Thorsten" ]; then
+  echo "I know you"
+else
+  echo "Nice to meet you"
+fi</code></pre><pre class="output">I know you</pre></figure>
+<p>A newline can separate commands just like a semicolon. In the one-line version, keep the semicolons before <code>then</code> and <code>fi</code>. Spaces around the square brackets matter because <code>[</code> is itself a command.</p>
+<figure><figcaption>Bash</figcaption><pre><code>if [ "$name" = Thorsten ]; then echo "I know you"; fi
+result=
+if [[ -z $result ]]; then echo "Empty result"; fi
+if [[ $name != Alice ]]; then echo "Not Alice"; fi</code></pre><pre class="output">I know you
+Empty result
+Not Alice</pre></figure>
+<p>Use double parentheses for arithmetic. A backslash at the very end of a line continues the command on the next line.</p>
+<figure><figcaption>Bash</figcaption><pre><code>age=21
+if (( age &gt;= 21 )); then
+  echo "Next year you will be" \
+    "$((age + 1))"
+fi</code></pre><pre class="output">Next year you will be 22</pre></figure>
+</section>
+<section><h2 id="files">8. Streams and redirections</h2><a class="back" href="#map">↑ Map</a>
+<p>Most commands have three streams. Standard input (0) supplies data, standard output (1) carries results and standard error (2) carries diagnostics. Let’s fill a file the way we filled <code>hello</code>.</p>
+<figure><figcaption>Bash</figcaption><pre><code>cat &gt; README &lt;&lt;'EOF'
+This is line 1
+This is line 2
+EOF
+echo "This is the last line" &gt;&gt; README
+cat README missing.txt &gt; copy.txt 2&gt; errors.log
+cat &lt; copy.txt</code></pre><pre class="output">This is line 1
+This is line 2
+This is the last line</pre></figure>
+<p>Where did the error about the missing file go? Run <code>cat errors.log</code>. A single <code>&gt;</code> replaces a file’s contents, <code>&gt;&gt;</code> appends and <code>&lt;</code> reads from a file. Quoting the first EOF marker keeps dollar signs literal inside the block.</p>
+</section>
+<section><h2 id="loops">9. For and while loops</h2><a class="back" href="#map">↑ Map</a>
+<p>How would you make a backup of every text file, including files with spaces in their names?</p>
+<figure><figcaption>Bash</figcaption><pre><code>echo "Remember the milk" &gt; "shopping list.txt"
+for file in *.txt; do
+  [[ -f "$file" ]] || continue
+  cp -- "$file" "$file.bak"
+done
+cat "shopping list.txt.bak"</code></pre><pre class="output">Remember the milk</pre></figure>
+<p>Bash expands the unquoted pattern before the loop starts. The quotes inside the loop keep each filename together. The test skips the literal pattern if nothing matched. Running this again replaces the practice backups.</p>
+<p>Now read a file one line at a time. Empty <code>IFS</code> preserves surrounding spaces and <code>-r</code> keeps backslashes literal. The loop ends when <code>read</code> reaches the end of the file.</p>
+<figure><figcaption>Bash</figcaption><pre><code>printf '%s\n' one two three &gt; numbers
+while IFS= read -r line; do
+  echo "Read $line"
+done &lt; numbers</code></pre><pre class="output">Read one
+Read two
+Read three</pre></figure>
+</section>
+<section><h2 id="processes">10. Background jobs and subshells</h2><a class="back" href="#map">↑ Map</a>
+<p>Put a command in the background with <code>&amp;</code>. Save its process ID from <code>$!</code> before starting another job. The parentheses group commands in a subshell.</p>
+<figure><figcaption>Bash</figcaption><pre><code>place=outside
+(place=inside; sleep 1; echo "$place") &amp;
+job=$!
+echo "$place"
+wait "$job"</code></pre><pre class="output">outside
+inside</pre></figure>
+<p>Your interactive shell may also print a job number. The child has its own copy of <code>place</code>. The parent keeps going until <code>wait</code> asks it to wait for the child.</p>
+</section>
+<section><h2 id="functions">11. Functions</h2><a class="back" href="#map">↑ Map</a>
+<p>Give a group of commands a name. The function gets its own parameters each time you call it.</p>
+<figure><figcaption>Bash</figcaption><pre><code>greet() {
+  local who=${1:-world}
+  echo "Hello, $who!"
+}
+greet
+greet Thorsten</code></pre><pre class="output">Hello, world!
+Hello, Thorsten!</pre></figure>
+<p>The expression <code>${1:-world}</code> supplies “world” if the first parameter is empty or missing. Try <code>greet "New York"</code>.</p>
+</section>
+<section><h2 id="signals">12. Reacting to Ctrl+C</h2><a class="back" href="#map">↑ Map</a>
+<p>Pressing Ctrl+C normally interrupts a running script. Have Bash say goodbye before it exits. Run this block and press Ctrl+C during the ten-second wait.</p>
+<figure><figcaption>Bash</figcaption><pre><code>cat &gt; pause.sh &lt;&lt;'EOF'
+#!/bin/bash
+goodbye() {
+  echo "You pressed Ctrl+C"
+  exit 130
+}
+trap goodbye INT
+echo "Press Ctrl+C now"
+sleep 10
+EOF
+bash pause.sh</code></pre></figure>
+<p>The terminal sends the interrupt signal to the foreground process group. The trap belongs to the script, so your interactive shell keeps its usual behaviour. Run <code>kill -l</code> to list signal names.</p>
+</section>
+<section><h2 id="tools">13. Helpful programs</h2><a class="back" href="#map">↑ Map</a>
+<nav aria-label="Text tools"><a href="#awk">awk</a><a href="#grep">grep</a><a href="#sed">sed</a><a href="#tr">tr</a><a href="#wc">wc</a></nav>
+<h3 id="awk"><code>awk</code> – Read a specific column</h3>
+<p>What percentage of CPU time did user programs use during the last second? On Linux with <code>vmstat</code> installed, look for the column headed <code>us</code> in <code>vmstat 1 2</code>. On the usual Linux layout it’s column 13.</p>
+<figure><figcaption>Bash</figcaption><pre><code>load=$(vmstat 1 2 | tail -n 1 | awk '{print $13}')
+echo "User CPU time: $load%"</code></pre></figure>
+<p>The first report covers time since boot. We take the last report to get the one-second sample. Single quotes protect <code>$13</code> so awk sees it before Bash can expand it.</p>
+<h3 id="grep"><code>grep</code> – Find a matching line</h3>
+<figure><figcaption>Bash</figcaption><pre><code>printf '%s\n' 'INFO Started' 'ERROR Disk full' | grep '^ERROR'</code></pre><pre class="output">ERROR Disk full</pre></figure>
+<p>The caret anchors the pattern at the start of a line. Try <code>grep -c</code> to count the matches.</p>
+<h3 id="sed"><code>sed</code> – Replace part of a line</h3>
+<figure><figcaption>Bash</figcaption><pre><code>echo "Description:    openSUSE 12.1 (x86_64)" |
+  sed 's/^Description:[[:space:]]*//'</code></pre><pre class="output">openSUSE 12.1 (x86_64)</pre></figure>
+<p>This strips the label and any spaces or tabs after it. The replacement between the last two slashes is empty. The original file stays untouched when you filter text this way.</p>
+<h3 id="tr"><code>tr</code> – Replace line breaks</h3>
+<figure><figcaption>Bash</figcaption><pre><code>printf 'red\ngreen\nblue\n' | tr '\n' ';'
+echo</code></pre><pre class="output">red;green;blue;</pre></figure>
+<p>Every newline became a semicolon, including the last one. The final <code>echo</code> puts your prompt back on a new line.</p>
+<h3 id="wc"><code>wc</code> – Count lines, words and bytes</h3>
+<figure><figcaption>Bash</figcaption><pre><code>printf 'one two\nthree\n' | wc -w</code></pre><pre class="output">3</pre></figure>
+<p>Try <code>-l</code> to count newline characters, <code>-c</code> for bytes and <code>-m</code> for characters. With UTF-8 a single character can take several bytes.</p>
+</section>
+<section><h2 id="dialog">14. A dialog in the terminal</h2><a class="back" href="#map">↑ Map</a>
+<p>Finish with the question from the wiki. This example needs the optional <code>dialog</code> program and a terminal. Choose Yes or No with the arrow keys and press Enter.</p>
+<figure><figcaption>Bash</figcaption><pre><code>if command -v dialog &gt;/dev/null; then
+  dialog --title "Message" --yesno "Are you having fun?" 7 32
+  case $? in
+    0) echo "Glad you are having fun!" ;;
+    1) echo "What would you change?" ;;
+    *) echo "Dialog closed" ;;
+  esac
+else
+  echo "Install the dialog package to try this example."
+fi</code></pre></figure>
+<p>The answer comes back as a return code. You’ve already used the same idea in <a href="#conditions">conditions</a>. Here <code>case</code> lets us distinguish No from closing the box with Escape.</p>
+</section>
+<p>When you’re finished, type <code>exit</code> to leave the Bash session. Your practice files remain in the temporary directory.</p>
+<h2>See also</h2>
+<p>Adapted from LinuxIntro’s <em>Shell scripting tutorial</em>, revised January 24, 2014.</p>
+
+<ul><li><a href="shell-guide.html#cheatsheet">Linux shell cheat sheet</a></li>
+<li><a href="strace.html">Use strace to find out which files a program opens</a></li>
+<li><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash reference manual</a></li></ul>
+<small>Questions about Bash? Join the discussion on the <a href="https://discord.gg/ZzxHASdBM5">LinuxIntro Discord server</a>.</small>
+</main>
+<script>
+if (navigator.clipboard) {
+  for (const caption of document.querySelectorAll('figcaption')) {
+    const button = document.createElement('button');
+    button.textContent = 'Copy';
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(caption.nextElementSibling.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select text to copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 2000);
+    };
+    caption.append(button);
+  }
+}
+</script>
+</html>

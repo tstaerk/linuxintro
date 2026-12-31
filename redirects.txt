@@ -2,9 +2,8 @@
 /user / 301
 /administrator / 301
 /programmer / 301
-/Babe /shell-guide 301
-/BaBE /shell-guide 301
-/babe /shell-guide 301
+/Babe /BaBE 301
+/babe /BaBE 301
 /wiki/Hwinfo /hwinfo 301
 /wiki/Set_up_a_Webcam_with_Linux /webcam 301
 /wiki/Blocks,_block_devices_and_block_sizes /block-devices 301
@@ -25,3 +24,4 @@
 /wiki/Is_my_ulimit_exceeded / 301
 /wiki/Troubleshoot_sound / 301
 /wiki/Find_out_where_configuration_changes_are_stored / 301
+/wiki/Shell_scripting_tutorial /BaBE 301
