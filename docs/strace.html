@@ -33,8 +33,16 @@ figcaption{font-size:.9em;color:#40586a}
 </nav>
 <h2>Try it yourself</h2>
 <p>Start with a simple command. Type only the text after the green terminal prompt:</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace ls</code></pre>
-<p><code>ls</code> lists files in your current directory. With <code>strace</code> in front, you also see the system calls it makes. The output is long: it includes calls to open files, read information and write the directory listing. Each line generally shows a system call, its arguments and its result.</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace uptime</code></pre>
+<p><code>uptime</code> shows how long your computer has been running. With <code>strace</code> in front, you also see the system calls it makes. Here are just a few lines from a real run (the rest are omitted):</p>
+<pre><code>execve("/usr/bin/uptime", ["uptime"], ...) = 0
+...
+openat(AT_FDCWD, "/proc/uptime", O_RDONLY) = 3
+read(3, "2799.12 16885.25\\n", 1024) = 17
+close(3) = 0
+...
++++ exited with 0 +++</code></pre>
+<p>Each line shows a system call, its arguments and its result. For example, <code>openat</code> opens <code>/proc/uptime</code>, <code>read</code> reads its contents, and <code>close</code> closes the file. The <code>...</code> lines mean that we skipped other calls; your complete output will be much longer.</p>
 <p>To focus on file-opening calls, add <code>-e openat</code>. This tells strace to show only calls named <code>openat</code>:</p>
 <pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /etc/hostname</code></pre>
 <p><code>cat</code> prints the contents of <code>/etc/hostname</code>. Look for a line like this among the output:</p>
