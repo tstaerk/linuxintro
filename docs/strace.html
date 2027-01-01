@@ -31,26 +31,33 @@ figcaption{font-size:.9em;color:#40586a}
 <a href="#h.eyqxzx87n97e_l">Performance ↓</a>
 <a href="#h.wb7hz0cx4ml8_l">Advanced examples ↓</a>
 </nav>
-<h2>Try it yourself</h2>
-<p>Start with a simple command. Type only the text after the green terminal prompt:</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace uptime</code></pre>
-<p><code>uptime</code> shows how long your computer has been running. With <code>strace</code> in front, you also see the system calls it makes. Here are just a few lines from a real run (the rest are omitted):</p>
-<pre><code>execve("/usr/bin/uptime", ["uptime"], ...) = 0
+<h2>Try it yourself: watch a program print text</h2>
+<p>First, run a command you already know:</p>
+<pre><code><span class="prompt">user@computer:~$</span> echo "hello world"
+hello world</code></pre>
+<p>Now put <code>strace</code> in front of it:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace echo "hello world"</code></pre>
+<p>You'll see many lines. Don't worry about understanding them yet. Here are just the important ones from a real run; <code>...</code> means we've omitted other lines:</p>
+<pre><code>execve("/usr/bin/echo", ["echo", "hello world"], ...) = 0
 ...
-openat(AT_FDCWD, "/proc/uptime", O_RDONLY) = 3
-read(3, "2799.12 16885.25\\n", 1024) = 17
-close(3) = 0
+write(1, "hello world\\n", 12) = 12
 ...
+exit_group(0) = ?
 +++ exited with 0 +++</code></pre>
-<p>Each line shows a system call, its arguments and its result. For example, <code>openat</code> opens <code>/proc/uptime</code>, <code>read</code> reads its contents, and <code>close</code> closes the file. The <code>...</code> lines mean that we skipped other calls; your complete output will be much longer.</p>
-<p>To focus on file-opening calls, add <code>-e openat</code>. This tells strace to show only calls named <code>openat</code>:</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /etc/hostname</code></pre>
-<p><code>cat</code> prints the contents of <code>/etc/hostname</code>. Look for a line like this among the output:</p>
+<p>You asked <code>echo</code> to print <code>hello world</code>. The interesting line is <code>write</code>: the program asks Linux to output 12 bytes, including the newline at the end. Linux reports that it wrote all 12 bytes. This request to Linux is called a <strong>system call</strong>. <strong>strace shows you the system calls a program makes.</strong></p>
+<p>The <code>1</code> in <code>write(1, ...)</code> means standard output, usually your terminal. <code>execve</code> starts the program, and <code>exit_group</code> ends it. You don't need to understand the other calls yet.</p>
+<h2>Next: find out which files a program opens</h2>
+<p>Programs do more than print text. They also ask Linux to open files. The system call often used for that is <code>openat</code>. For now, read it simply as “open a file.”</p>
+<p>Try tracing <code>cat</code>, which prints a file's contents:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace cat /etc/hostname</code></pre>
+<p>Among many other lines, you should find a call resembling:</p>
 <pre><code>openat(AT_FDCWD, "/etc/hostname", O_RDONLY) = 3</code></pre>
-<p>The program asked Linux to open that file for reading, and Linux returned the file descriptor <strong>3</strong>. Now try a missing file:</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /doesnotexist
-openat(AT_FDCWD, "/doesnotexist", O_RDONLY) = -1 ENOENT (No such file or directory)</code></pre>
-<p>The error <code>ENOENT</code> tells you exactly which file was missing. That's why strace is useful when a program reports a vague error.</p>
+<p>This means the program opened <code>/etc/hostname</code> for reading. Linux gave it the number <code>3</code> to refer to the open file. That number is called a <strong>file descriptor</strong>.</p>
+<p>Once you know which call you're looking for, you can filter the output using <code>-e openat</code>:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /doesnotexist</code></pre>
+<p>One of the lines will look like this:</p>
+<pre><code>openat(AT_FDCWD, "/doesnotexist", O_RDONLY) = -1 ENOENT (No such file or directory)</code></pre>
+<p>Now you can see exactly which file was missing, even if a program's own error message isn't helpful.</p>
 <h2 id="h.nfl0mad5i8q7_l">How to read strace output</h2>
 <figure>
 <svg viewBox="0 0 360 200" role="img" aria-labelledby="flow" xmlns="http://www.w3.org/2000/svg">
