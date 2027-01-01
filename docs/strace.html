@@ -16,33 +16,33 @@ figcaption{font-size:.9em;color:#40586a}
 </style>
 <header><a href="index.html"><img src="logo.png" alt="">LinuxIntro</a></header>
 <main><h1 id="h.573dutlpiuji">strace – Find out what a Linux program is doing</h1>
-<p>A program tells you “File not found.” Which file? Where did it look? And why does the same program work when you start it from another directory?</p>
-<p>With <strong>strace</strong>, you can answer these questions even if you don’t have the program’s source code. You can also see which servers it tries to contact and what it’s waiting for when it appears to freeze.</p>
-<p>When a program asks the Linux kernel to open a file, read data or connect to a server, it makes a <strong>system call</strong>. Run the program with <code>strace</code> to see those requests and the kernel’s replies.</p>
-<nav class="jump" aria-label="On this page">
-<a href="#install">Install strace ↓</a>
-<a href="#h.nfl0mad5i8q7_l">Read the output ↓</a>
-<a href="#h.uacwgav23kva_l">Troubleshooting ↓</a>
-<a href="#h.eyqxzx87n97e_l">Performance ↓</a>
-<a href="#h.wb7hz0cx4ml8_l">Advanced examples ↓</a>
-</nav>
-<h2>Try it yourself</h2>
-<p>Open a terminal. Type the command after the green prompt. If you see <code>strace: command not found</code>, <a href="#install">install strace</a> first.</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /etc/hostname</code></pre>
-<p>Normally, <code>cat</code> just prints the name stored in this file. Now you also see the files it tries to open. Look for this line among the others. Your number may differ.</p>
-<pre><code>openat(AT_FDCWD, "/etc/hostname", O_RDONLY) = 3</code></pre>
-<p>Linux opened the file for reading and gave it the number <strong>3</strong>. Now try a file that doesn’t exist.</p>
-<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /doesnotexist
-openat(AT_FDCWD, "/doesnotexist", O_RDONLY) = -1 ENOENT (No such file or directory)</code></pre>
-<p>That’s the useful line from the second trace. Even if the program had simply said “An error occurred”, you’d know the exact path it tried and why the request failed.</p>
+<p><strong>strace</strong> is a <a href="open_a_terminal.html">terminal</a> command that helps you trace a Linux program by showing the system calls it executes. A system call is a request to the Linux kernel, for example to open a file, read data or connect to a server.</p>
 <h2 id="install">How to install strace</h2>
-<p>To install strace, <a href="open_a_terminal.html">open a terminal</a> and run the command fitting your distribution. You can run the examples above as your normal user.</p>
+<p>To install strace, <a href="open_a_terminal.html">open a terminal</a> and run the command fitting your distribution.</p>
 <table><thead><tr><th><abbr title="To find out your distribution, open a terminal and enter 'lsb_release -d'." style="cursor:help">Distribution</abbr></th><th>Command</th></tr></thead><tbody>
 <tr><th scope="row">Linux Mint, Ubuntu or Debian</th><td><code>sudo apt install strace</code></td></tr>
 <tr><th scope="row">Fedora</th><td><code>sudo dnf install strace</code></td></tr>
 <tr><th scope="row">openSUSE</th><td><code>sudo zypper install strace</code></td></tr>
 <tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S strace</code></td></tr>
 </tbody></table>
+<nav class="jump" aria-label="On this page">
+<a href="#h.nfl0mad5i8q7_l">Read the output ↓</a>
+<a href="#h.uacwgav23kva_l">Troubleshooting ↓</a>
+<a href="#h.eyqxzx87n97e_l">Performance ↓</a>
+<a href="#h.wb7hz0cx4ml8_l">Advanced examples ↓</a>
+</nav>
+<h2>Try it yourself</h2>
+<p>Start with a simple command. Type only the text after the green terminal prompt:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace ls</code></pre>
+<p><code>ls</code> lists files in your current directory. With <code>strace</code> in front, you also see the system calls it makes. The output is long: it includes calls to open files, read information and write the directory listing. Each line generally shows a system call, its arguments and its result.</p>
+<p>To focus on file-opening calls, add <code>-e openat</code>. This tells strace to show only calls named <code>openat</code>:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /etc/hostname</code></pre>
+<p><code>cat</code> prints the contents of <code>/etc/hostname</code>. Look for a line like this among the output:</p>
+<pre><code>openat(AT_FDCWD, "/etc/hostname", O_RDONLY) = 3</code></pre>
+<p>The program asked Linux to open that file for reading, and Linux returned the file descriptor <strong>3</strong>. Now try a missing file:</p>
+<pre><code><span class="prompt">user@computer:~$</span> strace -e openat cat /doesnotexist
+openat(AT_FDCWD, "/doesnotexist", O_RDONLY) = -1 ENOENT (No such file or directory)</code></pre>
+<p>The error <code>ENOENT</code> tells you exactly which file was missing. That's why strace is useful when a program reports a vague error.</p>
 <h2 id="h.nfl0mad5i8q7_l">How to read strace output</h2>
 <figure>
 <svg viewBox="0 0 360 200" role="img" aria-labelledby="flow" xmlns="http://www.w3.org/2000/svg">
