@@ -73,21 +73,21 @@ sudo journalctl -k -b | grep -Ei 'uvc|video|usb|firmware'</code></pre>
 <h3 id="h.hqqhu57cvloh_l">Which /dev/video device is the webcam?</h3>
 <pre><code>v4l2-ctl --list-devices
 ls -l /dev/video*</code></pre>
-<p>Video4Linux2 (V4L2) exposes devices as files. One webcam can provide video on /dev/video2 and metadata on /dev/video3. A virtual camera might already occupy /dev/video0. Find your camera’s name in the first command’s output and substitute its path below. Numbers can change after a reboot.</p>
-<pre><code>v4l2-ctl -d /dev/video2 --all
-v4l2-ctl -d /dev/video2 --list-formats-ext</code></pre>
+<p>Video4Linux2 (V4L2) exposes devices as files. One webcam can provide video on /dev/video0 and metadata on /dev/video3. A virtual camera might already occupy /dev/video0. Find your camera’s name in the first command’s output and substitute its path below. Numbers can change after a reboot.</p>
+<pre><code>v4l2-ctl -d /dev/video0 --all
+v4l2-ctl -d /dev/video0 --list-formats-ext</code></pre>
 <p>Under Device Caps, look for Video Capture. If you see only Metadata Capture, try the next path under the same camera. The second command lists supported formats, resolutions and frame rates.</p>
 <h3 id="h.uouwl2sz03yq_l">Test 30 frames without saving a recording</h3>
-<pre><code>v4l2-ctl -d /dev/video2 --stream-mmap --stream-count=30</code></pre>
+<pre><code>v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=30</code></pre>
 <p>Run this as your normal user. If it completes successfully, the device delivered frames. They could still be black. If the test stalls, press Ctrl+C. For an error about unsupported streaming, check the node and try the desktop preview too.</p>
 <p>With FFplay installed, preview the image locally. Press Q to quit.</p>
-<pre><code>ffplay -f v4l2 -i /dev/video2</code></pre>
+<pre><code>ffplay -f v4l2 -i /dev/video0</code></pre>
 <p>For black or frozen video, check the shutter again, select the color camera instead of an infrared sensor and try a lower supported resolution. If the camera works directly but freezes on a hub, disconnect other high-bandwidth USB devices and retest.</p>
 <h3 id="h.ue7yvlt5cqfv_l">Fix “Permission denied” or “Device or resource busy”</h3>
-<pre><code>ls -l /dev/video2
+<pre><code>ls -l /dev/video0
 id -nG
-getfacl /dev/video2
-fuser -v /dev/video2</code></pre>
+getfacl /dev/video0
+fuser -v /dev/video0</code></pre>
 <p>Permission denied. Compare the device’s group with your groups. A plus sign after the mode bits can indicate an access control list. Look for effective read and write access for your account in getfacl (from acl). Many desktops grant access to the active local session. Try again from that session after signing out and back in.</p>
 <p>On systems that rely on the video group, ask the administrator to confirm that membership is appropriate. It can grant access to other devices too. Avoid making camera files world-writable or running a browser as root.</p>
 <p>Device busy. fuser (from psmisc) lists processes it can see using the device. Close the preview, recording app or browser tab normally and retry. An empty list can miss processes owned by other users.</p>
@@ -107,11 +107,11 @@ fuser -v /dev/video2</code></pre>
 </tbody></table>
 <h3 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h3>
 <p>Use a capture device you tested above. The first command saves a JPEG in the current directory. The second saves five seconds of silent video there.</p>
-<pre><code>ffmpeg -f v4l2 -i /dev/video2 -frames:v 1 picture.jpg
-ffmpeg -f v4l2 -i /dev/video2 -t 5 -an clip.mkv</code></pre>
+<pre><code>ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 picture.jpg
+ffmpeg -f v4l2 -i /dev/video0 -t 5 -an clip.mkv</code></pre>
 <h3>Schedule a recording</h3>
 <p>To record without pressing a button, schedule a script to run the video command at a set time. Give each clip a timestamp so the next recording gets its own file.</p>
-<pre><code>ffmpeg -f v4l2 -i /dev/video2 -t 30 -an "porch-$(date +%Y%m%d-%H%M%S).mkv"</code></pre>
+<pre><code>ffmpeg -f v4l2 -i /dev/video0 -t 30 -an "porch-$(date +%Y%m%d-%H%M%S).mkv"</code></pre>
 <p>This records 30 seconds each time the script runs. For a doorstep camera, you could use a motion sensor to start the script when someone approaches.</p>
 <h3>Take a daily picture</h3>
 <p>For a daily meter reading, use a different filename each day and check that the scheduled account has camera access. If available, use a stable path under /dev/v4l/by-id/ so a new USB device won’t change which camera you record.</p>
