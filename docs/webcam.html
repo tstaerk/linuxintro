@@ -33,8 +33,14 @@ td code{font-size:.92em}
 <pre><code><span class="prompt">user@computer:~$</span> cheese</code></pre>
 <h3>What if Cheese cannot be installed?</h3>
 <p>If APT says <strong>“Unable to locate package cheese”</strong>, it means the package is not available from your currently configured repositories. Ubuntu switched its default webcam application from Cheese to <strong>GNOME Camera (Snapshot)</strong> in Ubuntu 24.04. Cheese was removed from Ubuntu's repositories starting with Ubuntu 26.04. GNOME Camera is a different application, not simply a renamed Cheese.</p>
-<p>For <strong>Ubuntu 26.04 and Linux Mint 27</strong>, install GNOME Camera instead:</p>
-<pre><code><span class="prompt">user@computer:~$</span> sudo apt install gnome-snapshot</code></pre>
+<h3>How to install GNOME Camera (Snapshot)</h3>
+<p>On Ubuntu 26.04 and Linux Mint 27, use GNOME Camera instead of Cheese. Install it with the command fitting your distribution:</p>
+<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
+<tr><th scope="row">Linux Mint 27, Ubuntu 26.04 or Debian</th><td><code>sudo apt install gnome-snapshot</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install snapshot</code></td></tr>
+<tr><th scope="row">openSUSE</th><td><code>sudo zypper install snapshot</code></td></tr>
+<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S snapshot</code></td></tr>
+</tbody></table>
 <p>Its package is called <code>gnome-snapshot</code>, but its terminal command is <code>snapshot</code>:</p>
 <pre><code><span class="prompt">user@computer:~$</span> snapshot</code></pre>
 <p>GNOME Camera also provides a live preview, pictures and video recording. Close the local camera application before using the webcam in a browser or video call, since some webcams cannot be used by two programs simultaneously. If it works locally but not in your browser, check browser camera permissions.</p>
