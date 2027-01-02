@@ -106,7 +106,7 @@ fuser -v /dev/video0</code></pre>
 <tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S ffmpeg</code></td></tr>
 </tbody></table>
 <h3 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h3>
-<p>Use a capture device you tested above. The first command saves a JPEG in the current directory. The second saves five seconds of silent video there.</p>
+<p>The first command saves a JPEG in the current directory. The second saves five seconds of silent video there.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 picture.jpg
 ffmpeg -f v4l2 -i /dev/video0 -t 5 -an clip.mkv</code></pre>
 <h3>Schedule a recording</h3>
