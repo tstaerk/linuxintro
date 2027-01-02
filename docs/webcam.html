@@ -24,17 +24,7 @@ td code{font-size:.92em}
 <p>If the test does not load or cannot request camera permission, <a href="https://webcam-check.lovable.app/">open the webcam test in a separate tab</a>.</p>
 </section>
 <h2 id="cheese">Test your webcam locally</h2>
-<p>You can test your webcam locally with two applications: <strong>Cheese</strong> and <strong>GNOME Camera (Snapshot)</strong>. Both applications show a live preview and let you take pictures and record videos directly on your computer, without using a browser. Starting with Ubuntu 26.04, Cheese is no longer available in Ubuntu's repositories.</p>
-<h3>How to install Cheese</h3>
-<p>To install Cheese, open a terminal and run the command fitting your distribution. Package availability depends on the distribution version.</p>
-<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
-<tr><th scope="row">Linux Mint (older releases), Ubuntu 24.04 or Debian</th><td><code>sudo apt install cheese</code></td></tr>
-<tr><th scope="row">Fedora</th><td><code>sudo dnf install cheese</code></td></tr>
-<tr><th scope="row">openSUSE</th><td><code>sudo zypper install cheese</code></td></tr>
-<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S cheese</code></td></tr>
-</tbody></table>
-<p>After installing, run:</p>
-<pre><code><span class="prompt">user@computer:~$</span> cheese</code></pre>
+<p>You can test your webcam locally with two applications: <strong>GNOME Camera (Snapshot)</strong> and <strong>Cheese</strong>. Both applications show a live preview and let you take pictures and record videos directly on your computer, without using a browser. Starting with Ubuntu 26.04, Cheese is no longer available in Ubuntu's repositories.</p>
 <h3>How to install GNOME Camera (Snapshot)</h3>
 <p>On Ubuntu 26.04 and Linux Mint 27, use GNOME Camera instead of Cheese. Install it with the command fitting your distribution:</p>
 <table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
@@ -46,6 +36,16 @@ td code{font-size:.92em}
 <p>Its package is called <code>gnome-snapshot</code>, but its terminal command is <code>snapshot</code>:</p>
 <pre><code><span class="prompt">user@computer:~$</span> snapshot</code></pre>
 <p>GNOME Camera also provides a live preview, pictures and video recording. Close the local camera application before using the webcam in a browser or video call, since some webcams cannot be used by two programs simultaneously. If it works locally but not in your browser, check browser camera permissions.</p>
+<h3>How to install Cheese</h3>
+<p>To install Cheese, open a terminal and run the command fitting your distribution. Package availability depends on the distribution version.</p>
+<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
+<tr><th scope="row">Linux Mint (older releases), Ubuntu 24.04 or Debian</th><td><code>sudo apt install cheese</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install cheese</code></td></tr>
+<tr><th scope="row">openSUSE</th><td><code>sudo zypper install cheese</code></td></tr>
+<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S cheese</code></td></tr>
+</tbody></table>
+<p>After installing, run:</p>
+<pre><code><span class="prompt">user@computer:~$</span> cheese</code></pre>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="h.hp4enummqu9t_l">What to try if your webcam doesn&rsquo;t work</h3>
 <p>Open the lens shutter, check the laptop’s camera key and close any video calls. Open GNOME Camera (Snapshot) or Cheese (on older releases) and wave at the lens. If you see yourself move, close the preview and skip to the browser and app settings below.</p>
