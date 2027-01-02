@@ -19,13 +19,18 @@ td code{font-size:.92em}
 <iframe title="Interactive webcam test" src="https://webcam-check.lovable.app/" allow="camera" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:520px;max-width:100%;border:1px solid #ccc;border-radius:8px" ></iframe>
 <p>If the test does not load or cannot request camera permission, <a href="https://webcam-check.lovable.app/">open the webcam test in a separate tab</a>.</p>
 </section>
-<h2 id="cheese">Test your webcam with Cheese</h2>
-<p><strong>Cheese</strong> is a graphical webcam application for Linux. It shows a live camera preview and lets you take photos or record videos. If your webcam works in Cheese but not in your browser, the problem may be browser permissions rather than the camera itself.</p>
-<p>On Linux Mint, Ubuntu or Debian, install it with:</p>
-<pre><code><span class="prompt">user@computer:~$</span> sudo apt install cheese</code></pre>
-<p>Then open <strong>Cheese</strong> from your applications menu, or run:</p>
-<pre><code><span class="prompt">user@computer:~$</span> cheese</code></pre>
-<p>Close Cheese before testing the same camera in another application, since some webcams cannot be used by two programs simultaneously.</p>
+<h2 id="cheese">Cheese is missing? Use GNOME Camera (Snapshot)</h2>
+<p>If <code>sudo apt install cheese</code> returns <strong>“Unable to locate package cheese”</strong>, you may be using a newer Ubuntu-based distribution. <strong>Cheese was replaced as Ubuntu's default webcam application by GNOME Camera (also called Snapshot) in Ubuntu 24.04.</strong> Cheese remained available as an optional package in Ubuntu 24.04 and 25.10, but <strong>was removed from Ubuntu's repositories starting with Ubuntu 26.04</strong>. It is a different application, not simply a rename of Cheese.</p>
+<p>On Ubuntu 26.04 and Linux Mint 27, install GNOME Camera with:</p>
+<pre><code><span class="prompt">user@computer:~$</span> sudo apt install gnome-snapshot</code></pre>
+<p>Although the package is called <code>gnome-snapshot</code>, the command to start it from a terminal is:</p>
+<pre><code><span class="prompt">user@computer:~$</span> snapshot</code></pre>
+<p>GNOME Camera provides a live webcam preview and lets you take photos or record video. You can also launch it from the applications menu.</p>
+<p>On Ubuntu 24.04 and other distributions that still provide Cheese, you can instead install and launch the older app:</p>
+<pre><code><span class="prompt">user@computer:~$</span> sudo apt install cheese
+<span class="prompt">user@computer:~$</span> cheese</code></pre>
+<p>Close either camera application before testing the same webcam in your browser: some webcams cannot be used by two programs simultaneously. If the preview works in GNOME Camera or Cheese but not in your browser, check the browser's camera permissions.</p>
+<p>For the package history, see the <a href="https://packages.ubuntu.com/search?keywords=cheese">Ubuntu Cheese package listings</a> and the <a href="https://packages.ubuntu.com/resolute/gnome/gnome-snapshot">Ubuntu 26.04 GNOME Camera package</a>.</p>
 <p>If your webcam doesn&rsquo;t work, you&rsquo;ll find troubleshooting tips below. You&rsquo;ll also learn how to <a href="#automation">record video automatically</a>, for example to spot someone stealing a package from your doorstep.</p>
 <nav class="jump" aria-label="On this page">
 <a href="#troubleshooting">Troubleshooting ↓</a>
@@ -33,7 +38,7 @@ td code{font-size:.92em}
 </nav>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="h.hp4enummqu9t_l">What to try if your webcam doesn&rsquo;t work</h3>
-<p>Open the lens shutter, check the laptop’s camera key and close any video calls. Open Camera or Cheese and wave at the lens. If you see yourself move, close the preview and skip to the browser and app settings below.</p>
+<p>Open the lens shutter, check the laptop’s camera key and close any video calls. Open GNOME Camera (Snapshot) or Cheese (on older releases) and wave at the lens. If you see yourself move, close the preview and skip to the browser and app settings below.</p>
 <p>If the preview fails, start with lsusb to check USB detection. If Linux sees the camera, use v4l2-ctl to find its video device and test whether it delivers frames. The steps below the video explain each result.</p>
 <iframe loading="lazy" title="LinuxIntro video" src="https://www.youtube.com/embed/isOfPf6UxYY" allowfullscreen></iframe>
 <h3 id="h.9w0hfke4eieb_l">Install the Linux webcam tools</h3>
