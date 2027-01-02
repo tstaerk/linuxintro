@@ -108,8 +108,12 @@ fuser -v /dev/video0</code></pre>
 <h3 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h3>
 <p>The following command takes a picture from your first webcam and saves it in the current directory.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 picture.jpg</code></pre>
+<p>To open the picture, use:</p>
+<pre><code>xdg-open picture.jpg</code></pre>
 <p>To record five seconds of silent video instead, run:</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video0 -t 5 -an clip.mkv</code></pre>
+<p>To open the clip, use:</p>
+<pre><code>xdg-open clip.mkv</code></pre>
 <h3>Schedule a recording</h3>
 <p>To record without pressing a button, schedule a script to run the video command at a set time. Give each clip a timestamp so the next recording gets its own file.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video0 -t 30 -an "porch-$(date +%Y%m%d-%H%M%S).mkv"</code></pre>
