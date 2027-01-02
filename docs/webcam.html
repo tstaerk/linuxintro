@@ -20,17 +20,25 @@ td code{font-size:.92em}
 <p>If the test does not load or cannot request camera permission, <a href="https://webcam-check.lovable.app/">open the webcam test in a separate tab</a>.</p>
 </section>
 <h2 id="cheese">Test your webcam locally</h2>
-<p>If <code>sudo apt install cheese</code> returns <strong>“Unable to locate package cheese”</strong>, you may be using a newer Ubuntu-based distribution. <strong>Cheese was replaced as Ubuntu's default webcam application by GNOME Camera (also called Snapshot) in Ubuntu 24.04.</strong> Cheese remained available as an optional package in Ubuntu 24.04 and 25.10, but <strong>was removed from Ubuntu's repositories starting with Ubuntu 26.04</strong>. It is a different application, not simply a rename of Cheese.</p>
-<p>On Ubuntu 26.04 and Linux Mint 27, install GNOME Camera with:</p>
+<p><strong>Cheese</strong> is a local Linux application that lets you see a live preview from your webcam, take pictures and record videos. Unlike the browser test above, Cheese runs directly on your computer. Open it from your applications menu or start it with <code>cheese</code> in a <a href="open_a_terminal.html">terminal</a>.</p>
+<h3>How to install Cheese</h3>
+<p>To install Cheese, open a terminal and run the command fitting your distribution. Package availability depends on the distribution version.</p>
+<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
+<tr><th scope="row">Linux Mint (older releases), Ubuntu 24.04 or Debian</th><td><code>sudo apt install cheese</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install cheese</code></td></tr>
+<tr><th scope="row">openSUSE</th><td><code>sudo zypper install cheese</code></td></tr>
+<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S cheese</code></td></tr>
+</tbody></table>
+<p>After installing, run:</p>
+<pre><code><span class="prompt">user@computer:~$</span> cheese</code></pre>
+<h3>What if Cheese cannot be installed?</h3>
+<p>If APT says <strong>“Unable to locate package cheese”</strong>, it means the package is not available from your currently configured repositories. Ubuntu switched its default webcam application from Cheese to <strong>GNOME Camera (Snapshot)</strong> in Ubuntu 24.04. Cheese was still optionally available in Ubuntu 24.04 and 25.10, but was removed from Ubuntu's repositories starting with Ubuntu 26.04. GNOME Camera is a different application, not simply a renamed Cheese.</p>
+<p>For <strong>Ubuntu 26.04 and Linux Mint 27</strong>, install GNOME Camera instead:</p>
 <pre><code><span class="prompt">user@computer:~$</span> sudo apt install gnome-snapshot</code></pre>
-<p>Although the package is called <code>gnome-snapshot</code>, the command to start it from a terminal is:</p>
+<p>Its package is called <code>gnome-snapshot</code>, but its terminal command is <code>snapshot</code>:</p>
 <pre><code><span class="prompt">user@computer:~$</span> snapshot</code></pre>
-<p>GNOME Camera provides a live webcam preview and lets you take photos or record video. You can also launch it from the applications menu.</p>
-<p>On Ubuntu 24.04 and other distributions that still provide Cheese, you can instead install and launch the older app:</p>
-<pre><code><span class="prompt">user@computer:~$</span> sudo apt install cheese
-<span class="prompt">user@computer:~$</span> cheese</code></pre>
-<p>Close either camera application before testing the same webcam in your browser: some webcams cannot be used by two programs simultaneously. If the preview works in GNOME Camera or Cheese but not in your browser, check the browser's camera permissions.</p>
-<p>For the package history, see the <a href="https://packages.ubuntu.com/search?keywords=cheese">Ubuntu Cheese package listings</a> and the <a href="https://packages.ubuntu.com/resolute/gnome/gnome-snapshot">Ubuntu 26.04 GNOME Camera package</a>.</p>
+<p>GNOME Camera also provides a live preview, pictures and video recording. Close the local camera application before using the webcam in a browser or video call, since some webcams cannot be used by two programs simultaneously. If it works locally but not in your browser, check browser camera permissions.</p>
+<p>For package availability, see <a href="https://packages.ubuntu.com/search?keywords=cheese">Ubuntu's Cheese package listings</a> and <a href="https://packages.ubuntu.com/search?keywords=gnome-snapshot">GNOME Camera package listings</a>.</p>
 <p>If your webcam doesn&rsquo;t work, you&rsquo;ll find troubleshooting tips below. You&rsquo;ll also learn how to <a href="#automation">record video automatically</a>, for example to spot someone stealing a package from your doorstep.</p>
 <nav class="jump" aria-label="On this page">
 <a href="#troubleshooting">Troubleshooting ↓</a>
