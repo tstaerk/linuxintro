@@ -97,6 +97,14 @@ fuser -v /dev/video2</code></pre>
 <h2 id="automation">Automate picture and video taking</h2>
 <p>With Linux, you can take pictures and record videos automatically. You can even turn a Raspberry Pi and a webcam into a surveillance system for your doorstep!</p>
 <p>FFmpeg is a command-line tool that can capture a photo or record a video without user interaction. A script can run it on a schedule or whenever a motion sensor detects movement.</p>
+<h3>How to install FFmpeg</h3>
+<p>Open a <a href="open_a_terminal.html">terminal</a> and install FFmpeg using the command for your Linux distribution:</p>
+<table><thead><tr><th>Distribution</th><th>Command</th></tr></thead><tbody>
+<tr><th scope="row">Linux Mint, Ubuntu or Debian</th><td><code>sudo apt install ffmpeg</code></td></tr>
+<tr><th scope="row">Fedora</th><td><code>sudo dnf install ffmpeg</code></td></tr>
+<tr><th scope="row">openSUSE</th><td><code>sudo zypper install ffmpeg</code></td></tr>
+<tr><th scope="row">Arch Linux or Manjaro</th><td><code>sudo pacman -S ffmpeg</code></td></tr>
+</tbody></table>
 <h3 id="h.82mjb1eexh9c_l">Take a picture or record a short video</h3>
 <p>Use a capture device you tested above. The first command saves a JPEG in the current directory. The second saves five seconds of silent video there.</p>
 <pre><code>ffmpeg -f v4l2 -i /dev/video2 -frames:v 1 picture.jpg
